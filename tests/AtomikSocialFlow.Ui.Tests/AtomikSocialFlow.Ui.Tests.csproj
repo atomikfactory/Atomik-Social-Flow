@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    UI Automation end-to-end tests: they launch the *built* AtomikSocialFlow.App.exe (published or
+    installed, never a project reference) and drive it through Windows UI Automation exactly as a
+    user would. Opt-in via ASF_UI=1; see the class comments and docs/testing.md "UI end-to-end tests".
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <!-- CA1849: FlaUI's API is synchronous by design; CA1031: a UI test must catch everything to attach a screenshot. -->
+    <NoWarn>$(NoWarn);CA1849;CA1031</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FlaUI.Core" />
+    <PackageReference Include="FlaUI.UIA3" />
+  </ItemGroup>
+
+</Project>

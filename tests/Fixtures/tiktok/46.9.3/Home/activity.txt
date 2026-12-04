@@ -1,0 +1,2 @@
+topResumedActivity=ActivityRecord{111522174 u0 com.zhiliaoapp.musically/com.ss.android.ugc.aweme.splash.SplashActivity t41}
+ResumedActivity: ActivityRecord{111522174 u0 com.zhiliaoapp.musically/com.ss.android.ugc.aweme.splash.SplashActivity t41}

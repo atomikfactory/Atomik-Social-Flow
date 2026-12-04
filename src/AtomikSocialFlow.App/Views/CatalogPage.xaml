@@ -1,0 +1,126 @@
+<Page
+    x:Class="AtomikSocialFlow.App.Views.CatalogPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Name="Root">
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="960" Padding="32,20,32,40" Spacing="14">
+            <Grid>
+                <StackPanel Spacing="2">
+                    <TextBlock Text="Music catalog" Style="{StaticResource SynthPageTitle}" />
+                    <TextBlock Style="{StaticResource SynthMutedText}"
+                               Text="Your local list of tracks. Each one is searched in YouTube's sound picker as &quot;Artist - Title&quot; and matched on the phone." />
+                </StackPanel>
+                <Border Style="{StaticResource SynthChip}" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <TextBlock Text="{Binding CountText}" FontSize="12" AutomationProperties.AutomationId="CatalogCountText" />
+                </Border>
+            </Grid>
+
+            <!-- Add -->
+            <Border Style="{StaticResource SynthCard}">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Add a track" Style="{StaticResource SynthSectionTitle}" />
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Header="Artist" AutomationProperties.AutomationId="CatalogNewArtistBox"
+                                 Text="{Binding NewArtist, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBox Grid.Column="1" Header="Title" AutomationProperties.AutomationId="CatalogNewTitleBox"
+                                 Text="{Binding NewTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Grid.Column="2" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Bottom" Command="{Binding AddToCatalogCommand}"
+                                AutomationProperties.AutomationId="CatalogAddButton">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE710;" FontSize="12" />
+                                <TextBlock Text="Add" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                    <TextBlock Text="{Binding Error}" Style="{StaticResource SynthErrorText}" AutomationProperties.AutomationId="CatalogErrorText" />
+                </StackPanel>
+            </Border>
+
+            <!-- List -->
+            <Border Style="{StaticResource SynthCard}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox PlaceholderText="Search artist, title or alias" AutomationProperties.AutomationId="CatalogSearchBox"
+                                 Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Grid.Column="1" Command="{Binding ImportCommand}" AutomationProperties.AutomationId="CatalogImportButton">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE8B5;" FontSize="12" />
+                                <TextBlock Text="Import JSON" />
+                            </StackPanel>
+                        </Button>
+                        <Button Grid.Column="2" Command="{Binding ExportCommand}" AutomationProperties.AutomationId="CatalogExportButton">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xEDE1;" FontSize="12" />
+                                <TextBlock Text="Export JSON" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource SynthCyanBrush}" TextWrapping="Wrap"
+                               Visibility="{Binding StatusMessage, Converter={StaticResource StringToVisibilityConverter}}"
+                               AutomationProperties.AutomationId="CatalogStatusText" />
+
+                    <StackPanel Spacing="8" Padding="0,24" HorizontalAlignment="Center"
+                                Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <FontIcon Glyph="&#xE8D6;" FontSize="36" Foreground="{StaticResource SynthVioletBrush}" HorizontalAlignment="Center" />
+                        <TextBlock Text="No tracks yet — add your first one above." Style="{StaticResource SynthMutedText}" HorizontalAlignment="Center" />
+                    </StackPanel>
+
+                    <!-- Edit panel -->
+                    <Border Style="{StaticResource SynthCardRaised}" BorderBrush="{StaticResource SynthCyanBrush}"
+                            Visibility="{Binding IsEditing, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="Edit track" Style="{StaticResource SynthSectionTitle}" />
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox Header="Artist" Text="{Binding EditArtist, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.AutomationId="EditArtistBox" />
+                                <TextBox Grid.Column="1" Header="Title" Text="{Binding EditTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.AutomationId="EditTitleBox" />
+                                <Button Grid.Column="2" Content="Save" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Bottom" Command="{Binding SaveEditCommand}" AutomationProperties.AutomationId="SaveEditButton" />
+                                <Button Grid.Column="3" Content="Cancel" VerticalAlignment="Bottom" Command="{Binding CancelEditCommand}" AutomationProperties.AutomationId="CancelEditButton" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <ListView ItemsSource="{Binding FilteredTracks}" SelectionMode="None" IsItemClickEnabled="False" AutomationProperties.AutomationId="CatalogList">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnSpacing="12" Padding="0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="&#xE8D6;" FontSize="14" Foreground="{StaticResource SynthVioletBrush}" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding Album}" FontSize="12" Style="{StaticResource SynthMutedText}"
+                                                   Visibility="{Binding Album, Converter={StaticResource StringToVisibilityConverter}}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="2" Content="Edit" Click="OnEditTrackClick" AutomationProperties.AutomationId="CatalogEditButton" />
+                                    <Button Grid.Column="3" Content="Remove" Click="OnRemoveTrackClick" AutomationProperties.AutomationId="CatalogRemoveButton" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,2 @@
+    topResumedActivity=ActivityRecord{0 u0 com.instagram.android/.activity.MainTabActivity t0}
+  ResumedActivity: ActivityRecord{0 u0 com.instagram.android/.activity.MainTabActivity t0}

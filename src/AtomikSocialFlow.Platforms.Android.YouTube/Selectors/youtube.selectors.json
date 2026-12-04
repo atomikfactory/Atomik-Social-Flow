@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "app": "com.google.android.youtube",
+  "appVersionRange": ">=19.0",
+  "selectors": {
+    "home.createButton": { "strategies": [ { "contentDesc": "Create" } ] },
+    "home.logo": { "strategies": [ { "resourceId": "youtube_logo" } ] },
+
+    "camera.closeButton": { "strategies": [ { "resourceId": "shorts_camera_close_button" } ] },
+    "camera.galleryButton": {
+      "strategies": [
+        { "contentDesc": "Import video from photo library" },
+        { "resourceId": "reel_camera_gallery_button_delegate" }
+      ]
+    },
+    "draft.title": { "strategies": [ { "resourceId": "android:id/alertTitle", "textRegex": "^Continue your draft" } ] },
+    "draft.startOver": { "strategies": [ { "resourceId": "android:id/button2", "text": "Start over" } ] },
+    "draft.continue": { "strategies": [ { "resourceId": "android:id/button1", "text": "Continue" } ] },
+
+    "discardEdits.discard": { "strategies": [ { "contentDesc": "Discard edits" } ] },
+    "discardEdits.saveDraft": { "strategies": [ { "contentDesc": "Save as draft" } ] },
+    "discardEdits.cancel": { "strategies": [ { "contentDesc": "Cancel" }, { "resourceId": "close_bottom_sheet_cancel" } ] },
+    "cameraClose.delete": { "strategies": [ { "contentDesc": "Delete" } ] },
+    "cameraClose.saveAndExit": { "strategies": [ { "contentDesc": "Save and exit" } ] },
+    "cameraClose.cancel": { "strategies": [ { "contentDesc": "Cancel" }, { "resourceId": "close_bottom_sheet_cancel" } ] },
+    "camera.modeButtonShort": { "strategies": [ { "text": "Short" } ] },
+
+    "gallery.headerTitle": {
+      "strategies": [
+        { "resourceId": "gallery_header_create_title" },
+        { "text": "Create from gallery" }
+      ]
+    },
+    "gallery.grid": { "strategies": [ { "resourceId": "media_grid_recycler_view" } ] },
+    "gallery.selectedBadge": { "strategies": [ { "resourceId": "selected_state" } ] },
+    "gallery.nextButton": { "strategies": [ { "resourceId": "multi_select_next_button" } ] },
+
+    "trim.doneButton": { "strategies": [ { "resourceId": "creation_next_button" } ] },
+    "trim.backButton": { "strategies": [ { "resourceId": "shorts_trim_back" } ] },
+    "trim.playhead": { "strategies": [ { "resourceId": "filmstrip_playhead" } ] },
+    "trim.playButton": { "strategies": [{ "resourceId": "play_button" }] },
+    "trim.previewTapTarget": { "strategies": [ { "resourceId": "shorts_creation_player_view_container" } ] },
+
+    "editor.addSoundButton": { "strategies": [ { "resourceId": "shorts_edit_sound_button" } ] },
+    "editor.nextButton": { "strategies": [ { "resourceId": "shorts_post_bottom_button" } ] },
+    "editor.volumeButton": { "strategies": [ { "resourceId": "shorts_edit_outline_volume_button" } ] },
+    "editor.soundButtonTitle": { "strategies": [ { "resourceId": "sound_button_title" } ] },
+    "editor.soundNotAdded": { "strategies": [ { "resourceId": "sound_button_title", "text": "Add sound" } ] },
+    "editor.soundAdded": { "strategies": [ { "resourceId": "sound_button_title", "textRegex": "^(?!Add sound$).+$" } ] },
+    "editor.previewContainer": { "strategies": [ { "resourceId": "shorts_edit_player_view_wrapper" } ] },
+
+    "sound.headerTitle": { "strategies": [ { "resourceId": "music_picker_header_title_text" } ] },
+    "sound.searchField": { "strategies": [ { "resourceId": "music_picker_search_box" } ] },
+    "sound.searchInput": { "strategies": [ { "resourceId": "search_input_text" } ] },
+    "sound.exitButton": { "strategies": [ { "resourceId": "music_search_exit" } ] },
+    "sound.resultsList": { "strategies": [ { "resourceId": "music_search_content_recycler_view" } ] },
+    "sound.addThisMusic": { "strategies": [ { "contentDesc": "Add this music to your video" } ] },
+
+    "volume.title": { "strategies": [ { "resourceId": "text_volume_title" } ] },
+    "volume.doneButton": { "strategies": [ { "resourceId": "button_done" } ] },
+    "volume.originalTrackName": { "strategies": [ { "resourceId": "track_name", "index": 0 } ] },
+    "volume.originalTrackGain": { "strategies": [ { "resourceId": "track_gain", "index": 0 } ] },
+    "volume.originalSlider": { "strategies": [ { "resourceId": "slider", "index": 0 } ] },
+    "volume.musicTrackName": { "strategies": [ { "resourceId": "track_name", "index": 1 } ] },
+    "volume.musicTrackGain": { "strategies": [ { "resourceId": "track_gain", "index": 1 } ] },
+    "volume.musicSlider": { "strategies": [ { "resourceId": "slider", "index": 1 } ] },
+
+    "details.captionField": { "strategies": [ { "className": "android.widget.EditText" } ] },
+    "details.showMore": { "strategies": [ { "contentDesc": "Show more" } ] },
+    "details.uploadButton": {
+      "forbidden": true,
+      "releaseControl": true,
+      "strategies": [
+        { "resourceId": "upload_bottom_button" },
+        { "text": "Upload Short" }
+      ]
+    },
+    "details.saveDraftButton": { "strategies": [ { "resourceId": "shorts_snapshot_bottom_button", "text": "Save draft" } ] },
+    "details.visibilityRow": { "strategies": [ { "nafRowIndex": 0, "containerResourceId": "scroll_container" } ] },
+    "details.addDescriptionRow": { "strategies": [ { "nafRowIndex": 2, "containerResourceId": "scroll_container" } ] },
+    "details.addDescriptionRowFilled": {
+      "strategies": [ { "nafRowIndex": 2, "containerResourceId": "scroll_container", "minHeight": 160 } ]
+    },
+
+    "description.editText": { "strategies": [ { "className": "android.widget.EditText" } ] },
+    "description.back": { "strategies": [ { "contentDesc": "Back" } ] },
+
+    "visibility.back": { "strategies": [ { "contentDesc": "Back" } ] },
+    "visibility.container": { "strategies": [ { "resourceId": "elements_view_container" } ] },
+    "visibility.publicRow": { "strategies": [ { "nafRowIndex": 1, "containerResourceId": "elements_view_container" } ] },
+    "visibility.unlistedRow": { "strategies": [ { "nafRowIndex": 2, "containerResourceId": "elements_view_container" } ] },
+    "visibility.privateRow": { "strategies": [ { "nafRowIndex": 3, "containerResourceId": "elements_view_container" } ] },
+    "visibility.scheduleRow": { "strategies": [ { "nafRowIndex": 4, "containerResourceId": "elements_view_container" } ] },
+
+    "schedule.dateField": {
+      "strategies": [ { "contentDescRegex": "^[^,]+ \\d{1,2}, \\d{4}, \\d{1,2}:\\d{2}" } ]
+    },
+    "schedule.datePicker": { "strategies": [ { "resourceId": "android:id/datePicker" } ] },
+    "schedule.dateHeaderDate": { "strategies": [ { "resourceId": "android:id/date_picker_header_date" } ] },
+    "schedule.dateNextMonth": { "strategies": [ { "resourceId": "android:id/next" } ] },
+    "schedule.datePreviousMonth": { "strategies": [ { "resourceId": "android:id/prev" } ] },
+    "schedule.dialogOk": { "strategies": [ { "resourceId": "android:id/button1", "text": "OK" } ] },
+    "schedule.dialogCancel": { "strategies": [ { "resourceId": "android:id/button2" } ] },
+    "schedule.timePicker": { "strategies": [ { "resourceId": "android:id/timePicker" } ] },
+    "schedule.timeHours": { "strategies": [ { "resourceId": "android:id/hours" } ] },
+    "schedule.timeSwitchToText": {
+      "strategies": [ { "resourceId": "android:id/toggle_mode", "contentDescRegex": "text input mode" } ]
+    },
+    "schedule.timeInputHour": { "strategies": [ { "resourceId": "android:id/input_hour" } ] },
+    "schedule.timeInputMinute": { "strategies": [ { "resourceId": "android:id/input_minute" } ] },
+    "schedule.timeAmPmSpinner": { "strategies": [ { "resourceId": "android:id/am_pm_spinner" } ] },
+    "schedule.timeAmPmOption": { "strategies": [ { "resourceId": "android:id/text1", "textRegex": "^[ap]\\.m\\.$" } ] }
+  },
+  "screens": {
+    "DraftPrompt": {
+      "activityRegex": ".*CreationModesActivity$",
+      "requiredSelectors": [ "draft.title", "draft.startOver" ],
+      "anySelectors": [ "draft.continue" ],
+      "correspondingState": "PlatformAppOpened"
+    },
+    "DiscardEditsPrompt": {
+      "activityRegex": ".*CreationModesActivity$",
+      "requiredSelectors": [ "discardEdits.discard", "discardEdits.saveDraft" ],
+      "anySelectors": [ "discardEdits.cancel" ],
+      "correspondingState": "PlatformAppOpened"
+    },
+    "CameraCloseSheet": {
+      "activityRegex": ".*CreationModesActivity$",
+      "requiredSelectors": [ "cameraClose.delete", "cameraClose.saveAndExit" ],
+      "anySelectors": [ "cameraClose.cancel" ],
+      "correspondingState": "PlatformAppOpened"
+    },
+    "Home": {
+      "activityRegex": ".*HomeActivity$",
+      "requiredSelectors": [ "home.createButton" ],
+      "anySelectors": [ "home.logo" ],
+      "correspondingState": "PlatformAppOpened"
+    },
+    "ShortsCamera": {
+      "activityRegex": ".*CreationModesActivity$",
+      "requiredSelectors": [ "camera.galleryButton" ],
+      "forbiddenSelectors": [ "cameraClose.delete", "discardEdits.discard" ],
+      "anySelectors": [ "camera.closeButton", "camera.modeButtonShort" ],
+      "correspondingState": "CreatorOpened"
+    },
+    "GalleryPicker": {
+      "activityRegex": ".*CreationModesActivity$",
+      "requiredSelectors": [ "gallery.headerTitle", "gallery.grid" ],
+      "forbiddenSelectors": [ "gallery.selectedBadge" ],
+      "correspondingState": "CreatorOpened"
+    },
+    "GalleryPickerSelected": {
+      "activityRegex": ".*CreationModesActivity$",
+      "requiredSelectors": [ "gallery.headerTitle", "gallery.selectedBadge", "gallery.nextButton" ],
+      "correspondingState": "VideoSelectedInPlatform"
+    },
+    "TrimScreen": {
+      "activityRegex": ".*CreationModesActivity$",
+      "requiredSelectors": [ "trim.doneButton", "trim.backButton" ],
+      "anySelectors": [ "trim.playhead" ],
+      "correspondingState": "VideoSelectedInPlatform"
+    },
+    "ShortsEditor": {
+      "activityRegex": ".*CreationModesActivity$",
+      "requiredSelectors": [ "editor.addSoundButton", "editor.nextButton", "editor.soundNotAdded" ],
+      "forbiddenSelectors": [ "editor.soundAdded" ],
+      "anySelectors": [ "editor.volumeButton" ],
+      "correspondingState": "VideoSelectedInPlatform"
+    },
+    "ShortsEditorWithSound": {
+      "activityRegex": ".*CreationModesActivity$",
+      "requiredSelectors": [ "editor.addSoundButton", "editor.nextButton", "editor.soundAdded" ],
+      "forbiddenSelectors": [ "editor.soundNotAdded" ],
+      "anySelectors": [ "editor.volumeButton" ],
+      "correspondingState": "MusicSelection"
+    },
+    "SoundPicker": {
+      "activityRegex": ".*CreationModesActivity$",
+      "layerRootResourceId": "reel_pivot_root_view",
+      "layerPriority": 1,
+      "requiredSelectors": [ "sound.headerTitle", "sound.searchField" ],
+      "correspondingState": "MusicSelection"
+    },
+    "SoundSearch": {
+      "activityRegex": ".*CreationModesActivity$",
+      "layerRootResourceId": "music_search_root",
+      "layerPriority": 2,
+      "requiredSelectors": [ "sound.searchInput" ],
+      "forbiddenSelectors": [ "sound.resultsList" ],
+      "anySelectors": [ "sound.exitButton" ],
+      "correspondingState": "MusicSelection"
+    },
+    "SoundSearchResults": {
+      "activityRegex": ".*CreationModesActivity$",
+      "layerRootResourceId": "music_search_root",
+      "layerPriority": 2,
+      "requiredSelectors": [ "sound.resultsList" ],
+      "correspondingState": "MusicSelection"
+    },
+    "VolumeSheet": {
+      "activityRegex": ".*CreationModesActivity$",
+      "layerRootResourceId": "volume_panel_root",
+      "requiredSelectors": [ "volume.title" ],
+      "correspondingState": "AudioConfiguration"
+    },
+    "UploadDetails": {
+      "activityRegex": ".*UploadActivity$",
+      "requiredSelectors": [ "details.captionField", "details.showMore" ],
+      "correspondingState": "MetadataEntry"
+    },
+    "UploadDetailsExpanded": {
+      "activityRegex": ".*UploadActivity$",
+      "requiredSelectors": [ "details.addDescriptionRow" ],
+      "forbiddenSelectors": [ "details.showMore", "details.addDescriptionRowFilled" ],
+      "correspondingState": "MetadataEntry"
+    },
+    "DescriptionEditor": {
+      "activityRegex": ".*UploadActivity$",
+      "requiredSelectors": [ "description.editText", "description.back" ],
+      "forbiddenSelectors": [ "details.uploadButton" ],
+      "correspondingState": "MetadataEntry"
+    },
+    "VisibilityPicker": {
+      "activityRegex": ".*UploadActivity$",
+      "requiredSelectors": [ "visibility.back", "visibility.privateRow" ],
+      "forbiddenSelectors": [ "details.uploadButton", "details.captionField" ],
+      "correspondingState": "MetadataEntry"
+    },
+    "VisibilityPickerSchedule": {
+      "activityRegex": ".*UploadActivity$",
+      "requiredSelectors": [ "visibility.back", "schedule.dateField" ],
+      "forbiddenSelectors": [ "details.uploadButton", "details.captionField", "schedule.datePicker", "schedule.timePicker" ],
+      "correspondingState": "MetadataEntry"
+    },
+    "ScheduleDatePicker": {
+      "activityRegex": ".*UploadActivity$",
+      "requiredSelectors": [ "schedule.datePicker", "schedule.dialogOk" ],
+      "anySelectors": [ "schedule.dateHeaderDate", "schedule.dateNextMonth" ],
+      "correspondingState": "MetadataEntry"
+    },
+    "ScheduleTimePickerClock": {
+      "activityRegex": ".*UploadActivity$",
+      "requiredSelectors": [ "schedule.timePicker", "schedule.timeHours", "schedule.dialogOk" ],
+      "forbiddenSelectors": [ "schedule.timeInputHour" ],
+      "anySelectors": [ "schedule.timeSwitchToText" ],
+      "correspondingState": "MetadataEntry"
+    },
+    "ScheduleTimePickerText": {
+      "activityRegex": ".*UploadActivity$",
+      "requiredSelectors": [ "schedule.timePicker", "schedule.timeInputHour", "schedule.timeInputMinute", "schedule.dialogOk" ],
+      "anySelectors": [ "schedule.timeAmPmSpinner" ],
+      "correspondingState": "MetadataEntry"
+    },
+    "ScheduleAmPmDropdown": {
+      "activityRegex": ".*UploadActivity$",
+      "requiredSelectors": [ "schedule.timeAmPmOption" ],
+      "forbiddenSelectors": [ "schedule.timeInputHour", "schedule.timePicker" ],
+      "correspondingState": "MetadataEntry"
+    },
+    "UploadDetailsReadyForReview": {
+      "activityRegex": ".*UploadActivity$",
+      "requiredSelectors": [ "details.uploadButton", "details.addDescriptionRowFilled" ],
+      "forbiddenSelectors": [ "details.showMore" ],
+      "correspondingState": "ReadyForReview"
+    }
+  }
+}

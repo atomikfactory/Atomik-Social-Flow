@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AtomikSocialFlow.Infrastructure\AtomikSocialFlow.Infrastructure.csproj" />
+    <ProjectReference Include="..\AtomikSocialFlow.Testing\AtomikSocialFlow.Testing.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Assets\sample-vertical.mp4" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Assets\tiktok-sound-search-row0.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

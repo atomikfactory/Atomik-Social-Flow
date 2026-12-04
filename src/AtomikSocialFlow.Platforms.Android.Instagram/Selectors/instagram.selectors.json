@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "app": "com.instagram.android",
+  "appVersionRange": ">=447.0.0",
+  "selectors": {
+    "shared.bottomSheetContainer": { "strategies": [ { "resourceId": "layout_container_bottom_sheet" } ] },
+
+    "editor.rootContainer": { "strategies": [ { "resourceId": "quick_capture_root_container" } ] },
+    "editor.cancelButton": { "strategies": [ { "resourceId": "cancel_button", "contentDesc": "Cancel" } ] },
+    "editor.rightActionButton": { "strategies": [ { "resourceId": "clips_right_action_button", "contentDesc": "Next" } ] },
+    "editor.leftActionButton": { "strategies": [ { "resourceId": "clips_left_action_button" } ] },
+    "editor.addMusicButton": { "strategies": [ { "resourceId": "clips_action_bar_add_music_button", "contentDesc": "Add audio" } ] },
+    "editor.previewContainer": { "strategies": [ { "resourceId": "capture_interactive_drawable_container" } ] },
+
+    "audio.rowSearchEditText": { "strategies": [ { "resourceId": "row_search_edit_text" } ] },
+    "audio.searchBackButton": { "strategies": [ { "resourceId": "back_button_ui_refresh_v2", "contentDesc": "Back" } ] },
+    "audio.browseResultsContainer": { "strategies": [ { "resourceId": "content_list" } ] },
+    "audio.searchResultsContainer": { "strategies": [ { "resourceId": "music_list" } ] },
+    "audio.previewBarSelectTapTarget": { "strategies": [ { "resourceId": "audio_bar_select_tap_target" } ] },
+    "audio.trimmerDoneButton": { "strategies": [ { "resourceId": "music_editor_done_button", "contentDesc": "Done" } ] },
+    "audio.songTitle": { "strategies": [ { "resourceId": "song_title" } ] },
+    "audio.trackArtist": { "strategies": [ { "resourceId": "track_artist" } ] },
+
+    "timeline.container": { "strategies": [ { "resourceId": "stacked_timeline_container" } ] },
+    "timeline.closeButton": { "strategies": [ { "contentDesc": "Close" } ] },
+    "timeline.nextButton": { "strategies": [ { "contentDesc": "Next" } ] },
+    "timeline.playButton": { "strategies": [ { "contentDesc": "Play" } ] },
+    "timeline.pauseButton": { "strategies": [ { "contentDesc": "Pause" } ] },
+    "timeline.audioTrackRow": { "strategies": [ { "contentDescRegex": "^Audio Track" } ] },
+    "timeline.videoClipRow": { "strategies": [ { "contentDesc": "Video Clip" } ] },
+    "timeline.backButton": { "strategies": [ { "resourceId": "clips_action_bar_back_button", "contentDesc": "Back" } ] },
+    "timeline.volumeOptionRow": { "strategies": [ { "text": "Volume" } ] },
+    "timeline.nuxGotItButton": { "strategies": [ { "text": "Got it" } ] },
+    "timeline.nuxPreviewSizeText": { "strategies": [ { "textRegex": "^Swipe up or down to adjust preview size" } ] },
+    "timeline.timebar": { "strategies": [ { "resourceId": "timebar_recyclerview" } ] },
+    "timeline.videoTrackAudioToggle": { "strategies": [ { "resourceId": "track_toggle_button" } ] },
+
+    "audioVolume.title": { "strategies": [ { "resourceId": "volume_control_card_title" } ] },
+    "audioVolume.subtitle": { "strategies": [ { "resourceId": "volume_control_card_subtitle" } ] },
+    "audioVolume.slider": { "strategies": [ { "resourceId": "volume_control_card_slider", "className": "com.instagram.ui.igeditseekbar.IgEditSeekBar" } ] },
+    "audioVolume.sliderValue": { "strategies": [ { "resourceId": "volume_control_card_slider_value" } ] },
+    "audioVolume.cancelButton": { "strategies": [ { "resourceId": "stacked_timeline_bottom_sheet_left_button", "text": "Cancel" } ] },
+    "audioVolume.doneButton": { "strategies": [ { "resourceId": "stacked_timeline_bottom_sheet_done_button", "text": "Done" } ] },
+
+    "share.captionInputTextView": { "strategies": [ { "resourceId": "caption_input_text_view" } ] },
+    "share.saveDraftButton": { "strategies": [ { "resourceId": "save_draft_button", "contentDesc": "Save draft" } ] },
+    "share.shareButton": { "forbidden": true, "strategies": [ { "resourceId": "share_button" } ] },
+    "share.actionBarTitle": { "strategies": [ { "resourceId": "action_bar_title" } ] },
+    "share.nuxContinueButton": { "strategies": [ { "resourceId": "clips_download_privacy_nux_button", "contentDesc": "Continue" } ] },
+    "share.captionDoneButton": { "strategies": [ { "resourceId": "action_bar_button_text", "text": "OK" } ] },
+    "share.audienceRow": { "strategies": [ { "resourceId": "title", "text": "Audience" } ] },
+    "share.audienceValue": { "strategies": [ { "resourceId": "inline_subtitle", "textRegex": "^(Everyone|Close Friends)$" } ] },
+    "share.scrollContainer": { "strategies": [ { "resourceId": "scroll_view", "className": "android.widget.ScrollView" } ] },
+
+    "audience.everyoneToggle": { "strategies": [ { "resourceId": "everyone_toggle" } ] },
+    "audience.closeFriendsToggle": { "strategies": [ { "resourceId": "close_friends_toggle" } ] },
+    "audience.radio": { "strategies": [ { "resourceId": "igds_textcell_radio" } ] },
+    "audience.backButton": { "strategies": [ { "contentDesc": "Back", "className": "android.widget.Button" } ] },
+    "audienceNux.headline": { "strategies": [ { "resourceId": "igds_headline_headline", "textRegex": "^Likes and comments will be visible" } ] },
+    "audienceNux.okButton": { "strategies": [ { "resourceId": "primary_button", "text": "OK" } ] },
+
+    "share.nuxManageSettingsLink": { "forbidden": true, "strategies": [ { "resourceId": "clips_download_privacy_nux_link", "contentDesc": "Manage settings" } ] },
+
+    "saveDraftSheet.header": { "strategies": [ { "resourceId": "action_sheet_header_text_view", "text": "Save draft?" } ] },
+    "saveDraftSheet.startOverRow": { "strategies": [ { "resourceId": "action_sheet_row_text_view", "text": "Start over" } ] },
+    "saveDraftSheet.saveDraftRow": { "forbidden": true, "strategies": [ { "resourceId": "action_sheet_row_text_view", "text": "Save draft" } ] },
+    "saveDraftSheet.keepEditingRow": { "strategies": [ { "resourceId": "action_sheet_row_text_view", "text": "Keep editing" } ] },
+
+    "gallery.cancelButton": { "strategies": [ { "resourceId": "gallery_cancel_button", "contentDesc": "Back to Home" } ] },
+    "gallery.titleText": { "strategies": [ { "resourceId": "gallery_title_text", "text": "New reel" } ] },
+
+    "home.tabBar": { "strategies": [ { "resourceId": "tab_bar" } ] },
+    "home.feedTab": { "strategies": [ { "resourceId": "feed_tab", "contentDesc": "Home" } ] }
+  },
+  "screens": {
+    "Home": {
+      "activityRegex": ".*(InstagramMainActivity|\\.activity\\.MainTabActivity)$",
+      "requiredSelectors": [ "home.tabBar", "home.feedTab" ],
+      "forbiddenSelectors": [
+        "editor.cancelButton",
+        "audio.rowSearchEditText",
+        "audio.searchBackButton",
+        "audio.trimmerDoneButton",
+        "timeline.container",
+        "audioVolume.sliderValue",
+        "share.captionInputTextView",
+        "saveDraftSheet.header",
+        "gallery.cancelButton"
+      ],
+      "correspondingState": "PlatformAppOpened"
+    },
+    "Editor": {
+      "activityRegex": ".*\\.TransparentModalActivity$",
+      "requiredSelectors": [ "editor.cancelButton", "editor.rightActionButton" ],
+      "forbiddenSelectors": [ "shared.bottomSheetContainer" ],
+      "correspondingState": "VideoSelectedInPlatform"
+    },
+    "AudioBrowser": {
+      "activityRegex": ".*\\.TransparentModalActivity$",
+      "requiredSelectors": [ "audio.rowSearchEditText" ],
+      "forbiddenSelectors": [ "audio.searchBackButton" ],
+      "correspondingState": "MusicSelection"
+    },
+    "AudioSearchResults": {
+      "activityRegex": ".*\\.TransparentModalActivity$",
+      "requiredSelectors": [ "audio.searchBackButton" ],
+      "forbiddenSelectors": [ "audio.previewBarSelectTapTarget" ],
+      "correspondingState": "MusicSelection"
+    },
+    "AudioPreviewBar": {
+      "activityRegex": ".*\\.TransparentModalActivity$",
+      "requiredSelectors": [ "audio.searchBackButton", "audio.previewBarSelectTapTarget" ],
+      "correspondingState": "MusicSelection"
+    },
+    "AudioTrimmer": {
+      "activityRegex": ".*\\.TransparentModalActivity$",
+      "requiredSelectors": [ "audio.trimmerDoneButton", "audio.trackArtist" ],
+      "correspondingState": "MusicSelection"
+    },
+    "Timeline": {
+      "activityRegex": ".*\\.TransparentModalActivity$",
+      "requiredSelectors": [ "timeline.container", "timeline.closeButton", "timeline.nextButton" ],
+      "forbiddenSelectors": [ "timeline.backButton" ],
+      "correspondingState": "MusicSelection"
+    },
+    "AudiencePicker": {
+      "activityRegex": ".*\\.ModalActivity$",
+      "requiredSelectors": [ "audience.everyoneToggle", "audience.closeFriendsToggle" ],
+      "correspondingState": "MetadataEntry"
+    },
+    "AudienceCloseFriendsNux": {
+      "activityRegex": ".*\\.ModalActivity$",
+      "requiredSelectors": [ "audienceNux.headline", "audienceNux.okButton" ],
+      "correspondingState": "MetadataEntry"
+    },
+    "TimelinePreviewSizeNux": {
+      "activityRegex": ".*\\.TransparentModalActivity$",
+      "requiredSelectors": [ "timeline.nuxPreviewSizeText", "timeline.nuxGotItButton" ],
+      "correspondingState": "MusicSelection"
+    },
+    "TimelineAudioOptions": {
+      "activityRegex": ".*\\.TransparentModalActivity$",
+      "requiredSelectors": [ "timeline.container", "timeline.backButton", "timeline.volumeOptionRow" ],
+      "forbiddenSelectors": [ "audioVolume.sliderValue" ],
+      "correspondingState": "AudioConfiguration"
+    },
+    "AudioVolumeCard": {
+      "activityRegex": ".*\\.TransparentModalActivity$",
+      "requiredSelectors": [ "audioVolume.slider", "audioVolume.sliderValue", "audioVolume.doneButton" ],
+      "correspondingState": "AudioConfiguration"
+    },
+    "ShareScreen": {
+      "activityRegex": ".*\\.ModalActivity$",
+      "requiredSelectors": [ "share.captionInputTextView", "share.shareButton" ],
+      "correspondingState": "MetadataEntry"
+    },
+    "SaveDraftSheet": {
+      "activityRegex": ".*\\.TransparentModalActivity$",
+      "requiredSelectors": [ "saveDraftSheet.header", "saveDraftSheet.startOverRow" ],
+      "anySelectors": [ "saveDraftSheet.saveDraftRow", "saveDraftSheet.keepEditingRow" ],
+      "correspondingState": "VideoSelectedInPlatform"
+    },
+    "GalleryPicker": {
+      "activityRegex": ".*\\.TransparentModalActivity$",
+      "requiredSelectors": [ "gallery.cancelButton", "gallery.titleText" ],
+      "correspondingState": "CreatorOpened"
+    }
+  }
+}

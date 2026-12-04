@@ -1,0 +1,31 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AtomikSocialFlow.App/AtomikSocialFlow.App.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/AtomikSocialFlow.Application/AtomikSocialFlow.Application.csproj" />
+    <Project Path="src/AtomikSocialFlow.Domain/AtomikSocialFlow.Domain.csproj" />
+    <Project Path="src/AtomikSocialFlow.Infrastructure.Adb/AtomikSocialFlow.Infrastructure.Adb.csproj" />
+    <Project Path="src/AtomikSocialFlow.Infrastructure/AtomikSocialFlow.Infrastructure.csproj" />
+    <Project Path="src/AtomikSocialFlow.Platforms.Android.Instagram/AtomikSocialFlow.Platforms.Android.Instagram.csproj" />
+    <Project Path="src/AtomikSocialFlow.Platforms.Android.TikTok/AtomikSocialFlow.Platforms.Android.TikTok.csproj" />
+    <Project Path="src/AtomikSocialFlow.Platforms.Android.YouTube/AtomikSocialFlow.Platforms.Android.YouTube.csproj" />
+    <Project Path="src/AtomikSocialFlow.Platforms.Android/AtomikSocialFlow.Platforms.Android.csproj" />
+    <Project Path="src/AtomikSocialFlow.Presentation/AtomikSocialFlow.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AtomikSocialFlow.Application.Tests/AtomikSocialFlow.Application.Tests.csproj" />
+    <Project Path="tests/AtomikSocialFlow.Domain.Tests/AtomikSocialFlow.Domain.Tests.csproj" />
+    <Project Path="tests/AtomikSocialFlow.Hardware.Tests/AtomikSocialFlow.Hardware.Tests.csproj" />
+    <Project Path="tests/AtomikSocialFlow.Infrastructure.Adb.Tests/AtomikSocialFlow.Infrastructure.Adb.Tests.csproj" />
+    <Project Path="tests/AtomikSocialFlow.Infrastructure.Tests/AtomikSocialFlow.Infrastructure.Tests.csproj" />
+    <Project Path="tests/AtomikSocialFlow.Integration.Tests/AtomikSocialFlow.Integration.Tests.csproj" />
+    <Project Path="tests/AtomikSocialFlow.Platforms.Android.Instagram.Tests/AtomikSocialFlow.Platforms.Android.Instagram.Tests.csproj" />
+    <Project Path="tests/AtomikSocialFlow.Platforms.Android.Tests/AtomikSocialFlow.Platforms.Android.Tests.csproj" />
+    <Project Path="tests/AtomikSocialFlow.Platforms.Android.TikTok.Tests/AtomikSocialFlow.Platforms.Android.TikTok.Tests.csproj" />
+    <Project Path="tests/AtomikSocialFlow.Platforms.Android.YouTube.Tests/AtomikSocialFlow.Platforms.Android.YouTube.Tests.csproj" />
+    <Project Path="tests/AtomikSocialFlow.Presentation.Tests/AtomikSocialFlow.Presentation.Tests.csproj" />
+    <Project Path="tests/AtomikSocialFlow.Testing/AtomikSocialFlow.Testing.csproj" />
+    <Project Path="tests/AtomikSocialFlow.Ui.Tests/AtomikSocialFlow.Ui.Tests.csproj" />
+  </Folder>
+</Solution>

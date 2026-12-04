@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AtomikSocialFlow.Infrastructure.Adb\AtomikSocialFlow.Infrastructure.Adb.csproj" />
+    <ProjectReference Include="..\AtomikSocialFlow.Testing\AtomikSocialFlow.Testing.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FsCheck.Xunit.v3" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\Fixtures\youtube\21.37.42\Home\hierarchy.xml" Link="Fixtures\Home.hierarchy.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\Fixtures\youtube\21.37.42\VolumeSheet\hierarchy.xml" Link="Fixtures\VolumeSheet.hierarchy.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\Fixtures\youtube\21.37.42\UploadDetailsExpanded\hierarchy.xml" Link="Fixtures\UploadDetailsExpanded.hierarchy.xml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

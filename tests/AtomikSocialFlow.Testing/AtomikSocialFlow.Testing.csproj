@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsTestProject>false</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AtomikSocialFlow.Domain\AtomikSocialFlow.Domain.csproj" />
+    <ProjectReference Include="..\..\src\AtomikSocialFlow.Application\AtomikSocialFlow.Application.csproj" />
+    <ProjectReference Include="..\..\src\AtomikSocialFlow.Infrastructure.Adb\AtomikSocialFlow.Infrastructure.Adb.csproj" />
+  </ItemGroup>
+
+</Project>

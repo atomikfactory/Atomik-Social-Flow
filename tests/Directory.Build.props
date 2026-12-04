@@ -1,0 +1,29 @@
+<Project>
+
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <!--
+    Settings shared by all projects under tests/. Anything that depends on a property set in the
+    individual .csproj (e.g. IsTestProject=false in AtomikSocialFlow.Testing) lives in Directory.Build.targets,
+    which is evaluated after the project body.
+  -->
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <!--
+      GenerateDocumentationFile stays true (inherited from the root Directory.Build.props):
+      IDE0005 (remove unnecessary usings) is a build-breaking warning per .editorconfig, and the
+      analyzer requires doc-file generation to be enabled to run at all
+      (see https://github.com/dotnet/roslyn/issues/41640). CS1591 (missing XML comment) is
+      already suppressed globally, so this only affects whether IDE0005 can run, not doc noise.
+    -->
+    <!--
+      CA1707: underscores in test method names (Method_Scenario_Expectation).
+      CA1861: constant arrays in test data.
+      CA2234: Uri vs string in test calls.
+      CA1515: xunit test classes must stay public.
+    -->
+    <NoWarn>$(NoWarn);CA1707;CA1861;CA2234;CA1515</NoWarn>
+  </PropertyGroup>
+
+</Project>

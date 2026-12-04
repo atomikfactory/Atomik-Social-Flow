@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "app": "com.zhiliaoapp.musically",
+  "appVersionRange": ">=46.9.3",
+  "selectors": {
+    "home.tabHome": { "strategies": [ { "contentDesc": "Home" } ] },
+    "home.tabFriends": { "strategies": [ { "contentDesc": "Friends" } ] },
+    "home.tabCreate": { "strategies": [ { "contentDesc": "Create" } ] },
+    "home.tabInbox": { "strategies": [ { "contentDesc": "Inbox" } ] },
+    "home.tabProfile": { "strategies": [ { "contentDesc": "Profile" } ] },
+
+    "camera.recordRoot": { "strategies": [ { "resourceId": "video_record_new_scene_root" } ] },
+    "camera.galleryUploadArea": { "strategies": [ { "resourceId": "upload_hot_area" } ] },
+
+    "gallery.title": { "strategies": [ { "resourceId": "tv_title" } ] },
+    "gallery.bottomViewRoot": { "strategies": [ { "resourceId": "video_image_mixed_bottom_view_root" } ] },
+    "gallery.nextButton": { "strategies": [ { "text": "Next" } ] },
+
+    "editor.soundButton": { "strategies": [ { "resourceId": "tv_top_text" } ] },
+    "editor.soundButtonEmpty": { "strategies": [ { "resourceId": "tv_top_text", "text": "Add sound" } ] },
+    "editor.soundButtonFilled": { "strategies": [ { "resourceId": "tv_top_text", "textRegex": "^(?!Add sound$).+$" } ] },
+    "editor.nextButton": { "strategies": [ { "text": "Next" } ] },
+    "editor.yourStory": {
+      "forbidden": true,
+      "strategies": [ { "resourceId": "tv_quick_publish", "text": "Your Story" }, { "resourceId": "tv_quick_publish" } ]
+    },
+    "editor.share": { "forbidden": true, "strategies": [ { "contentDesc": "Share" } ] },
+    "close.sendToFriends": {
+      "forbidden": true,
+      "strategies": [ { "text": "Send to friends" } ]
+    },
+
+    "sheet.bottomSheetContainer": { "strategies": [ { "contentDesc": "Bottom sheet" } ] },
+
+    "sound.tabHot": { "strategies": [ { "text": "Hot" } ] },
+    "sound.tabForYou": { "strategies": [ { "text": "For You" } ] },
+    "sound.tabFavorites": { "strategies": [ { "text": "Favorites" } ] },
+    "sound.tabRecent": { "strategies": [ { "text": "Recent" } ] },
+    "sound.row": { "strategies": [ { "resourceId": "vertical_item_music_new_rl" } ] },
+    "sound.volumeButton": { "strategies": [ { "resourceId": "volume_click_view" } ] },
+    "sound.searchButton": { "strategies": [ { "contentDesc": "Search" } ] },
+
+    "soundSearch.editText": { "strategies": [ { "className": "android.widget.EditText" } ] },
+    "soundSearch.editTextEmpty": { "strategies": [ { "className": "android.widget.EditText", "text": "Search" } ] },
+    "soundSearch.editTextTyped": { "strategies": [ { "className": "android.widget.EditText", "textRegex": "^(?!Search$).+$" } ] },
+    "soundSearch.searchActionButton": { "strategies": [ { "resourceId": "tv_search_action" } ] },
+    "soundSearch.currentSoundName": { "strategies": [ { "resourceId": "tv_music_select_name" } ] },
+
+    "volume.container": { "strategies": [ { "resourceId": "volume_layout" } ] },
+    "volume.originalLabel": { "strategies": [ { "text": "Original" } ] },
+    "volume.musicLabel": { "strategies": [ { "text": "Sound" } ] },
+    "volume.originalSlider": { "strategies": [ { "className": "android.widget.SeekBar", "index": 0 } ] },
+    "volume.musicSlider": { "strategies": [ { "className": "android.widget.SeekBar", "index": 1 } ] },
+    "volume.doneButton": { "strategies": [ { "text": "Done" } ] },
+
+    "post.captionField": { "strategies": [ { "className": "android.widget.EditText" } ] },
+    "post.captionFieldEmpty": { "strategies": [ { "className": "android.widget.EditText", "text": "Add description..." } ] },
+    "post.captionFieldFilled": {
+      "strategies": [ { "className": "android.widget.EditText", "textRegex": "^(?!Add description\\.\\.\\.$).+$" } ]
+    },
+    "post.visibilityRow": { "strategies": [ { "contentDescRegex": "^.* can view this post$" } ] },
+    "post.draftsButton": { "strategies": [ { "text": "Drafts" } ] },
+    "post.postButton": { "forbidden": true, "strategies": [ { "text": "Post" } ] },
+
+    "whoCanView.title": { "strategies": [ { "contentDesc": "Who can view this post" } ] },
+    "whoCanView.onlyYou": { "strategies": [ { "contentDesc": "Only you" } ] },
+    "whoCanView.everyone": { "strategies": [ { "contentDesc": "Everyone" } ] }
+  },
+  "screens": {
+    "Home": {
+      "activityRegex": ".*SplashActivity$",
+      "requiredSelectors": [ "home.tabHome", "home.tabCreate" ],
+      "anySelectors": [ "home.tabProfile", "home.tabInbox", "home.tabFriends" ],
+      "correspondingState": "PlatformAppOpened"
+    },
+    "Camera": {
+      "activityRegex": ".*SplashActivity$",
+      "requiredSelectors": [ "camera.recordRoot", "camera.galleryUploadArea" ],
+      "forbiddenSelectors": [ "gallery.title" ],
+      "correspondingState": "CreatorOpened"
+    },
+    "GalleryPicker": {
+      "activityRegex": ".*SplashActivity$",
+      "requiredSelectors": [ "gallery.title", "gallery.bottomViewRoot" ],
+      "correspondingState": "CreatorOpened"
+    },
+    "Editor": {
+      "activityRegex": ".*SAASceneWrapperActivity$",
+      "requiredSelectors": [ "editor.soundButtonEmpty", "editor.nextButton", "editor.yourStory" ],
+      "forbiddenSelectors": [ "sheet.bottomSheetContainer" ],
+      "correspondingState": "VideoSelectedInPlatform"
+    },
+    "EditorWithSound": {
+      "activityRegex": ".*SAASceneWrapperActivity$",
+      "requiredSelectors": [ "editor.soundButtonFilled", "editor.nextButton", "editor.yourStory" ],
+      "forbiddenSelectors": [ "sheet.bottomSheetContainer" ],
+      "correspondingState": "MusicSelection"
+    },
+    "SoundSheet": {
+      "activityRegex": ".*SAASceneWrapperActivity$",
+      "requiredSelectors": [ "sheet.bottomSheetContainer", "sound.volumeButton", "sound.row" ],
+      "anySelectors": [ "sound.tabHot", "sound.tabForYou", "sound.tabFavorites", "sound.tabRecent" ],
+      "correspondingState": "MusicSelection"
+    },
+    "SoundSearch": {
+      "activityRegex": ".*ChooseMusicActivity$",
+      "requiredSelectors": [ "soundSearch.editTextEmpty", "soundSearch.searchActionButton" ],
+      "correspondingState": "MusicSelection"
+    },
+    "SoundSearchResults": {
+      "activityRegex": ".*ChooseMusicActivity$",
+      "requiredSelectors": [ "soundSearch.editTextTyped", "soundSearch.currentSoundName" ],
+      "forbiddenSelectors": [ "soundSearch.searchActionButton" ],
+      "correspondingState": "MusicSelection"
+    },
+    "VolumeSheet": {
+      "activityRegex": ".*SAASceneWrapperActivity$",
+      "requiredSelectors": [ "volume.container" ],
+      "anySelectors": [ "volume.originalLabel", "volume.musicLabel" ],
+      "correspondingState": "AudioConfiguration"
+    },
+    "PostPage": {
+      "activityRegex": ".*SAASceneWrapperActivity$",
+      "requiredSelectors": [ "post.captionField", "post.draftsButton", "post.postButton" ],
+      "correspondingState": "MetadataEntry"
+    },
+    "PostPageTyped": {
+      "activityRegex": ".*SAASceneWrapperActivity$",
+      "requiredSelectors": [ "post.captionFieldFilled", "post.postButton" ],
+      "forbiddenSelectors": [ "post.draftsButton" ],
+      "correspondingState": "MetadataEntry"
+    },
+    "WhoCanViewSheet": {
+      "activityRegex": ".*SAASceneWrapperActivity$",
+      "requiredSelectors": [ "sheet.bottomSheetContainer", "whoCanView.title" ],
+      "anySelectors": [ "whoCanView.onlyYou", "whoCanView.everyone" ],
+      "correspondingState": "MetadataEntry"
+    }
+  }
+}

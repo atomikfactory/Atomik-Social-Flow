@@ -1,0 +1,597 @@
+<Page
+    x:Class="AtomikSocialFlow.App.Views.PreparePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Name="Root"
+    AllowDrop="True"
+    DragOver="OnDragOver"
+    Drop="OnDrop">
+
+    <!-- AutomationProperties.AutomationId values are the contract of tests/AtomikSocialFlow.Ui.Tests. -->
+
+    <Grid>
+        <ScrollViewer>
+            <StackPanel MaxWidth="960" Padding="32,20,32,40" Spacing="14" HorizontalAlignment="Stretch">
+
+                <StackPanel Spacing="2" Margin="0,0,0,6">
+                    <TextBlock Text="Prepare a Short" Style="{StaticResource SynthPageTitle}" />
+                    <TextBlock Style="{StaticResource SynthMutedText}"
+                               Text="{Binding PlatformSelection.IntroStatement}" />
+                </StackPanel>
+
+                <!-- 0. Platform: which app(s) this run targets (docs/plan/09-tiktok-instagram.md §5.1). Several
+                     chips may be checked at once (PlatformSelectionViewModel keeps at least one selected); "All"
+                     selects every registered platform in one step. Multi-select drives the batch UI further down
+                     (PlatformSection_<Platform>, ContinueBatchButton, SkipPlatformButton, RetryPlatformButton). -->
+                <Border Style="{StaticResource SynthCard}">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Platform" Style="{StaticResource SynthSectionTitle}" />
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <ItemsControl ItemsSource="{Binding PlatformSelection.Platforms}" AutomationProperties.AutomationId="PlatformPicker">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" Spacing="16" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox Content="{Binding DisplayName}"
+                                                  IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                  AutomationProperties.AutomationId="{Binding Platform, Converter={StaticResource PlatformToAutomationIdConverter}}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button Content="All" Command="{Binding PlatformSelection.SelectAllCommand}" AutomationProperties.AutomationId="PlatformChip_All" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 1. Device -->
+                <Border Style="{StaticResource SynthCard}">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource SynthStepBadge}">
+                                <TextBlock Text="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                            </Border>
+                            <TextBlock Grid.Column="1" Text="Phone" Style="{StaticResource SynthSectionTitle}" VerticalAlignment="Center" />
+                            <FontIcon Grid.Column="2" Glyph="&#xF13E;" FontSize="18" Foreground="{StaticResource SynthCyanBrush}"
+                                      Visibility="{Binding Device.IsConnected, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <FontIcon Glyph="&#xE8EA;" FontSize="16"
+                                      Foreground="{Binding Device.IsConnected, Converter={StaticResource BoolToStatusBrushConverter}}" />
+                            <TextBlock Text="{Binding Device.StatusText}" VerticalAlignment="Center" AutomationProperties.AutomationId="DeviceStatusText" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource SynthMutedText}"
+                                   Visibility="{Binding Device.IsConnected, Converter={StaticResource InverseBoolToVisibilityConverter}}"
+                                   Text="Plug the phone in over USB, enable USB debugging in Developer options, and accept the authorization prompt on the phone." />
+                        <ComboBox Header="Choose a device" MinWidth="380" AutomationProperties.AutomationId="DevicePicker"
+                                  Visibility="{Binding Device.ShowDevicePicker, Converter={StaticResource BoolToVisibilityConverter}}"
+                                  ItemsSource="{Binding Device.Devices}" SelectedItem="{Binding Device.SelectedDevice, Mode=TwoWay}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Converter={StaticResource DeviceInfoToDisplayNameConverter}}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <InfoBar Severity="Error" Title="adb.exe was not found" IsClosable="False"
+                                 IsOpen="{Binding Device.IsAdbMissing}" Message="{Binding Device.AdbProblem}"
+                                 AutomationProperties.AutomationId="AdbMissingBar">
+                            <InfoBar.ActionButton>
+                                <Button Content="Open Settings" Click="OnOpenSettingsClick" />
+                            </InfoBar.ActionButton>
+                        </InfoBar>
+                    </StackPanel>
+                </Border>
+
+                <!-- 2. Video -->
+                <Border Style="{StaticResource SynthCard}" AutomationProperties.AutomationId="VideoDropZone">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource SynthStepBadge}">
+                                <TextBlock Text="2" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                            </Border>
+                            <TextBlock Grid.Column="1" Text="Video" Style="{StaticResource SynthSectionTitle}" VerticalAlignment="Center" />
+                            <FontIcon Grid.Column="2" Glyph="&#xF13E;" FontSize="18" Foreground="{StaticResource SynthCyanBrush}"
+                                      Visibility="{Binding Video.IsValid, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        </Grid>
+
+                        <Grid ColumnSpacing="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="300" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Drop zone / preview, 9:16 -->
+                            <Grid Width="300" Height="480">
+                                <Rectangle RadiusX="12" RadiusY="12" StrokeThickness="2" StrokeDashArray="6 4"
+                                           Stroke="{StaticResource SynthVioletBrush}" Fill="{StaticResource SynthSurfaceRaisedBrush}" />
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="10" Padding="24"
+                                            Visibility="{Binding Video.HasAsset, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                    <FontIcon Glyph="&#xE898;" FontSize="40" Foreground="{StaticResource SynthVioletBrush}" HorizontalAlignment="Center" />
+                                    <TextBlock Text="Drop your Short here" HorizontalAlignment="Center" FontWeight="SemiBold" />
+                                    <TextBlock Text="Portrait 9:16, one file at a time" HorizontalAlignment="Center" Style="{StaticResource SynthMutedText}" />
+                                    <Button Content="Browse…" Command="{Binding Video.PickFileCommand}" HorizontalAlignment="Center"
+                                            AutomationProperties.AutomationId="ChooseVideoButton" />
+                                </StackPanel>
+                                <Grid Visibility="{Binding Video.HasAsset, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <!-- Source is set from code-behind (MediaSource is WinRT); tap toggles play/pause. -->
+                                    <MediaPlayerElement x:Name="PreviewPlayer" AutoPlay="False" AreTransportControlsEnabled="False"
+                                                        Stretch="Uniform" Tapped="OnPreviewTapped" Margin="2" />
+                                </Grid>
+                            </Grid>
+
+                            <!-- Details -->
+                            <StackPanel Grid.Column="1" Spacing="12" VerticalAlignment="Top">
+                                <TextBlock Style="{StaticResource SynthMutedText}"
+                                           Visibility="{Binding Video.HasAsset, Converter={StaticResource InverseBoolToVisibilityConverter}}"
+                                           Text="{Binding PlatformSelection.VideoValidationStatement}" />
+                                <StackPanel Spacing="12" Visibility="{Binding Video.HasAsset, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <TextBlock Text="{Binding Video.FileName}" FontWeight="SemiBold" TextWrapping="Wrap" FontSize="15"
+                                               AutomationProperties.AutomationId="VideoFileNameText" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Style="{StaticResource SynthChip}">
+                                            <TextBlock Text="{Binding Video.DurationText}" FontSize="12" />
+                                        </Border>
+                                        <Border Style="{StaticResource SynthChip}">
+                                            <TextBlock Text="{Binding Video.ResolutionText}" FontSize="12" />
+                                        </Border>
+                                        <Border Style="{StaticResource SynthChip}">
+                                            <TextBlock Text="{Binding Video.OrientationText}" FontSize="12" />
+                                        </Border>
+                                        <Border Style="{StaticResource SynthChip}">
+                                            <TextBlock Text="{Binding Video.SizeText}" FontSize="12" />
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Style="{StaticResource SynthMutedText}" FontSize="12" AutomationProperties.AutomationId="VideoSummaryText">
+                                        <Run Text="{Binding Video.DurationText}" /><Run Text=" · " /><Run Text="{Binding Video.ResolutionText}" /><Run Text=" · " /><Run Text="{Binding Video.OrientationText}" /><Run Text=" · " /><Run Text="{Binding Video.SizeText}" />
+                                    </TextBlock>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Button x:Name="PlayPauseButton" Click="OnPlayPauseClick" MinWidth="96" AutomationProperties.AutomationId="PlayPauseButton">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <FontIcon x:Name="PlayPauseGlyph" Glyph="&#xE768;" FontSize="12" />
+                                                <TextBlock x:Name="PlayPauseLabel" Text="Play" />
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Content="Open in player" Click="OnOpenInPlayerClick" AutomationProperties.AutomationId="OpenInPlayerButton" />
+                                        <Button Content="Replace…" Command="{Binding Video.PickFileCommand}" />
+                                        <Button Content="Clear" Command="{Binding Video.ClearCommand}" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <ItemsControl ItemsSource="{Binding Video.Errors}" AutomationProperties.AutomationId="VideoErrorsList">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" Style="{StaticResource SynthErrorText}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <ItemsControl ItemsSource="{Binding Video.Warnings}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" Style="{StaticResource SynthWarningText}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- 3. Music: shown only for a platform that supports music selection. -->
+                <Border Style="{StaticResource SynthCard}"
+                        Visibility="{Binding PlatformSelection.ShowsMusicCard, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource SynthStepBadge}">
+                                <TextBlock Text="3" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                            </Border>
+                            <TextBlock Grid.Column="1" Style="{StaticResource SynthSectionTitle}" VerticalAlignment="Center">
+                                <Run Text="Music" /><Run Text="  optional" FontWeight="Normal" FontSize="12" Foreground="{StaticResource SynthMutedBrush}" />
+                            </TextBlock>
+                        </Grid>
+                        <Grid ColumnSpacing="14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="44" Height="44" CornerRadius="10" Background="{StaticResource SynthSurfaceRaisedBrush}">
+                                <FontIcon Glyph="&#xE8D6;" FontSize="18" Foreground="{StaticResource SynthVioletBrush}" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock FontWeight="SemiBold" AutomationProperties.AutomationId="SelectedTrackText"
+                                           Text="{Binding Music.SelectedTrackDisplay}"
+                                           Visibility="{Binding Music.SelectedTrack, Converter={StaticResource NullToVisibilityConverter}}" />
+                                <TextBlock Text="No track — the video keeps its original audio" FontWeight="SemiBold"
+                                           Visibility="{Binding Music.SelectedTrack, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=Invert}" />
+                                <TextBlock Style="{StaticResource SynthMutedText}" FontSize="12"
+                                           Text="{Binding PlatformSelection.MusicSearchStatement}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Button Content="Choose track…" Click="OnChooseTrackClick" AutomationProperties.AutomationId="AddTrackButton" />
+                                <Button Content="None" Click="OnClearTrackClick"
+                                        Visibility="{Binding Music.SelectedTrack, Converter={StaticResource NullToVisibilityConverter}}" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- 4. Audio mix: shown only for a platform that supports audio mixing. -->
+                <Border Style="{StaticResource SynthCard}"
+                        Visibility="{Binding PlatformSelection.ShowsAudioMixCard, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource SynthStepBadge}">
+                                <TextBlock Text="4" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                            </Border>
+                            <TextBlock Grid.Column="1" Text="Audio mix" Style="{StaticResource SynthSectionTitle}" VerticalAlignment="Center" />
+                            <Button Grid.Column="2" Content="Reset to 100 / 30" Command="{Binding AudioMix.ResetToDefaultCommand}" FontSize="12" />
+                        </Grid>
+                        <Grid ColumnSpacing="24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="4">
+                                <Grid>
+                                    <TextBlock Text="Original audio" />
+                                    <TextBlock HorizontalAlignment="Right" Foreground="{StaticResource SynthCyanBrush}" FontWeight="SemiBold"
+                                               Text="{Binding AudioMix.OriginalVolume, Converter={StaticResource IntToPercentTextConverter}}" />
+                                </Grid>
+                                <Slider Minimum="0" Maximum="100" StepFrequency="5" TickFrequency="25" TickPlacement="Outside"
+                                        Value="{Binding AudioMix.OriginalVolume, Mode=TwoWay}" AutomationProperties.AutomationId="OriginalVolumeSlider" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="4">
+                                <Grid>
+                                    <TextBlock Text="Added music" />
+                                    <TextBlock HorizontalAlignment="Right" Foreground="{StaticResource SynthCyanBrush}" FontWeight="SemiBold"
+                                               Text="{Binding AudioMix.AddedMusicVolume, Converter={StaticResource IntToPercentTextConverter}}" />
+                                </Grid>
+                                <Slider Minimum="0" Maximum="100" StepFrequency="5" TickFrequency="25" TickPlacement="Outside"
+                                        Value="{Binding AudioMix.AddedMusicVolume, Mode=TwoWay}" AutomationProperties.AutomationId="AddedMusicVolumeSlider" />
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="{Binding AudioMix.Error}" Style="{StaticResource SynthErrorText}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- 5. Title & caption (docs/plan/09 §5.1 union rules): the Title box only shows for a selected
+                     platform with a separate description field (YouTube) and holds that platform's title; the
+                     Caption box is always shown and is used as YouTube's description as well as every caption-only
+                     platform's caption (its "title" in PublishMetadata terms). -->
+                <Border Style="{StaticResource SynthCard}">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource SynthStepBadge}">
+                                <TextBlock Text="5" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                            </Border>
+                            <TextBlock Grid.Column="1" Text="{Binding Metadata.DescriptionLabel}" Style="{StaticResource SynthSectionTitle}" VerticalAlignment="Center" />
+                            <FontIcon Grid.Column="2" Glyph="&#xF13E;" FontSize="18" Foreground="{StaticResource SynthCyanBrush}"
+                                      Visibility="{Binding Metadata.IsValid, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        </Grid>
+                        <!-- Only shown when a selected platform has a separate description field (YouTube). -->
+                        <StackPanel Spacing="8" Visibility="{Binding Metadata.ShowsTitle, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBox Header="{Binding Metadata.TitleLabel}" PlaceholderText="{Binding Metadata.TitlePlaceholder}"
+                                     AutomationProperties.AutomationId="TitleBox"
+                                     Text="{Binding Metadata.Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <Grid>
+                                <TextBlock Text="{Binding Metadata.TitleError}" Style="{StaticResource SynthErrorText}" AutomationProperties.AutomationId="TitleErrorText" />
+                                <TextBlock HorizontalAlignment="Right" Style="{StaticResource SynthMutedText}" FontSize="12">
+                                    <Run Text="{Binding Metadata.TitleRemaining}" /><Run Text=" characters left" />
+                                </TextBlock>
+                            </Grid>
+                        </StackPanel>
+                        <TextBox Header="{Binding Metadata.DescriptionLabel}" AcceptsReturn="True" TextWrapping="Wrap" Height="110"
+                                 PlaceholderText="{Binding Metadata.DescriptionPlaceholder}"
+                                 AutomationProperties.AutomationId="DescriptionBox"
+                                 Text="{Binding Metadata.Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <Grid>
+                            <TextBlock HorizontalAlignment="Right" Style="{StaticResource SynthMutedText}" FontSize="12">
+                                <Run Text="{Binding Metadata.DescriptionRemaining}" /><Run Text=" characters left" />
+                            </TextBlock>
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding Metadata.DescriptionErrors}" AutomationProperties.AutomationId="DescriptionErrorsList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" Style="{StaticResource SynthErrorText}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Style="{StaticResource SynthMutedText}" FontSize="12"
+                                   Text="Accents and emoji may not type reliably over adb; the run then pauses and shows you the exact text to enter on the phone." />
+                    </StackPanel>
+                </Border>
+
+                <!-- 6. Prepare -->
+                <Border Style="{StaticResource SynthCardRaised}" BorderBrush="{StaticResource SynthVioletBrush}">
+                    <StackPanel Spacing="14">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource SynthStepBadge}">
+                                <TextBlock Text="6" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                            </Border>
+                            <TextBlock Grid.Column="1" Text="Prepare on the phone" Style="{StaticResource SynthSectionTitle}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="2" Text="{Binding Workflow.ElapsedText}" Style="{StaticResource SynthMutedText}" VerticalAlignment="Center"
+                                       AutomationProperties.AutomationId="ElapsedText" />
+                        </Grid>
+
+                        <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                            <Button Style="{StaticResource AccentButtonStyle}" MinWidth="170" Height="40"
+                                    Command="{Binding Workflow.PrepareCommand}" AutomationProperties.AutomationId="PrepareButton">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE768;" FontSize="14" />
+                                    <TextBlock Text="{Binding PlatformSelection.PrepareButtonText}" FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Button>
+                            <Button Content="Cancel run" Command="{Binding Workflow.CancelCommand}" Height="40" AutomationProperties.AutomationId="CancelRunButton"
+                                    Visibility="{Binding Workflow.IsRunning, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                            <!-- Finish choice (FR-13): stop at the review screen (default) or save the post as a
+                                 draft once it is confirmed ready. Disabled with a hint when the selected platform
+                                 cannot save a draft; PlatformSelectionViewModel also resets Finish automatically if
+                                 the platform changes out from under a SaveDraft choice. -->
+                            <StackPanel Spacing="2">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <RadioButton GroupName="FinishChoice" Content="Stop at review"
+                                                 AutomationProperties.AutomationId="FinishStopAtReview"
+                                                 IsChecked="{Binding PlatformSelection.Finish, Converter={StaticResource RunFinishToBoolConverter}, ConverterParameter=StopAtReview, Mode=TwoWay}" />
+                                    <RadioButton GroupName="FinishChoice" Content="Save as draft"
+                                                 AutomationProperties.AutomationId="FinishSaveDraft"
+                                                 IsEnabled="{Binding PlatformSelection.CanSaveDraft}"
+                                                 IsChecked="{Binding PlatformSelection.Finish, Converter={StaticResource RunFinishToBoolConverter}, ConverterParameter=SaveDraft, Mode=TwoWay}" />
+                                </StackPanel>
+                                <TextBlock Style="{StaticResource SynthMutedText}" FontSize="11"
+                                           Text="This platform can't save a draft — the run stops at the review screen."
+                                           Visibility="{Binding PlatformSelection.CanSaveDraft, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                            </StackPanel>
+
+                            <TextBlock Text="{Binding Workflow.PrepareBlockers}" VerticalAlignment="Center" Style="{StaticResource SynthMutedText}"
+                                       AutomationProperties.AutomationId="PrepareBlockersText" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource SynthMutedText}" FontSize="12"
+                                   Text="{Binding PlatformSelection.ReviewSafetyStatement}" />
+
+                        <!-- Scheduled release (FR-20, docs/plan/12): YouTube only. The one place the app taps a
+                             platform's final control itself, so the warning is always visible with the toggle.
+                             Not persisted: the toggle starts off every session. -->
+                        <StackPanel Spacing="8" AutomationProperties.AutomationId="ScheduleReleaseSection"
+                                    Visibility="{Binding ScheduleRelease.IsAvailable, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ToggleSwitch Header="Schedule YouTube release" OnContent="On" OffContent="Off"
+                                          AutomationProperties.AutomationId="ScheduleReleaseToggle"
+                                          AutomationProperties.Name="Schedule YouTube release"
+                                          IsOn="{Binding ScheduleRelease.IsScheduleReleaseEnabled, Mode=TwoWay}" />
+                            <StackPanel Spacing="8" Visibility="{Binding ScheduleRelease.IsScheduleReleaseEnabled, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <CalendarDatePicker Header="Release date" PlaceholderText="Pick a date"
+                                                        AutomationProperties.AutomationId="ScheduleReleaseDatePicker"
+                                                        AutomationProperties.Name="Release date"
+                                                        MinDate="{Binding ScheduleRelease.MinReleaseDate}"
+                                                        Date="{Binding ScheduleRelease.ReleaseDate, Mode=TwoWay}" />
+                                    <TimePicker Header="Release time" MinuteIncrement="1"
+                                                AutomationProperties.AutomationId="ScheduleReleaseTimePicker"
+                                                AutomationProperties.Name="Release time"
+                                                Time="{Binding ScheduleRelease.ReleaseTime, Mode=TwoWay}" />
+                                </StackPanel>
+                                <TextBlock Style="{StaticResource SynthMutedText}" FontSize="12" TextWrapping="Wrap"
+                                           Text="{Binding ScheduleRelease.TimeZoneCaption}"
+                                           AutomationProperties.AutomationId="ScheduleReleaseTimeZoneText" />
+                                <TextBlock Foreground="{ThemeResource SystemFillColorCriticalBrush}" FontSize="12" TextWrapping="Wrap"
+                                           Text="{Binding ScheduleRelease.ReleaseValidationMessage}"
+                                           AutomationProperties.AutomationId="ScheduleReleaseValidationText" />
+                                <InfoBar Severity="Warning" IsOpen="True" IsClosable="False" Title="The app taps Upload Short itself"
+                                         Message="{Binding ScheduleRelease.Warning}"
+                                         AutomationProperties.AutomationId="ScheduleReleaseWarning" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Progress rail: a single flat list for one platform, or one collapsible section per
+                             platform for a multi-platform batch run (docs/plan/09 §5.1). -->
+                        <ItemsControl ItemsSource="{Binding Workflow.Steps}" AutomationProperties.AutomationId="StepsList"
+                                      Visibility="{Binding Workflow.IsBatch, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Spacing="6" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <FontIcon Glyph="{Binding Status, Converter={StaticResource StepStatusToGlyphConverter}}" FontSize="14"
+                                                  Foreground="{Binding Status, Converter={StaticResource StepStatusToBrushConverter}}" />
+                                        <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding Status}" VerticalAlignment="Center" FontSize="11" Style="{StaticResource SynthMutedText}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <ItemsControl ItemsSource="{Binding Workflow.Sections}" AutomationProperties.AutomationId="SectionsList"
+                                      Visibility="{Binding Workflow.IsBatch, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Spacing="10" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource SynthCard}" Padding="14"
+                                            AutomationProperties.AutomationId="{Binding Platform, Converter={StaticResource PlatformSectionAutomationIdConverter}}">
+                                        <StackPanel Spacing="8">
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding Header}" FontWeight="SemiBold" />
+                                                <TextBlock Grid.Column="1" Text="{Binding OutcomeText}" Style="{StaticResource SynthMutedText}"
+                                                           Visibility="{Binding IsCollapsed, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                            </Grid>
+                                            <ItemsControl ItemsSource="{Binding Steps}"
+                                                          Visibility="{Binding IsCollapsed, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <StackPanel Spacing="6" />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                                            <FontIcon Glyph="{Binding Status, Converter={StaticResource StepStatusToGlyphConverter}}" FontSize="14"
+                                                                      Foreground="{Binding Status, Converter={StaticResource StepStatusToBrushConverter}}" />
+                                                            <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+                                                            <TextBlock Text="{Binding Status}" VerticalAlignment="Center" FontSize="11" Style="{StaticResource SynthMutedText}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <InfoBar Severity="Success" Title="Ready for review" IsClosable="False" AutomationProperties.AutomationId="AwaitingUserPublishBar"
+                                 IsOpen="{Binding Workflow.IsAwaitingUserPublish}" Message="{Binding Workflow.AwaitingUserPublishMessage}">
+                            <InfoBar.Content>
+                                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
+                                    <Button Content="Continue" Style="{StaticResource AccentButtonStyle}" Command="{Binding Workflow.ContinueBatchCommand}"
+                                            AutomationProperties.AutomationId="ContinueBatchButton" />
+                                    <Button Content="Skip this platform" Command="{Binding Workflow.SkipPlatformCommand}"
+                                            AutomationProperties.AutomationId="SkipPlatformButton" />
+                                </StackPanel>
+                            </InfoBar.Content>
+                        </InfoBar>
+
+                        <InfoBar Severity="Error" Title="This platform failed" IsClosable="False" AutomationProperties.AutomationId="AwaitingUserDecisionBar"
+                                 IsOpen="{Binding Workflow.IsAwaitingUserDecision}" Message="{Binding Workflow.AwaitingUserDecisionMessage}">
+                            <InfoBar.Content>
+                                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
+                                    <Button Content="Continue" Command="{Binding Workflow.ContinueBatchCommand}"
+                                            AutomationProperties.AutomationId="ContinueBatchButton" />
+                                    <Button Content="Retry" Command="{Binding Workflow.RetryPlatformCommand}"
+                                            AutomationProperties.AutomationId="RetryPlatformButton" />
+                                </StackPanel>
+                            </InfoBar.Content>
+                        </InfoBar>
+
+                        <InfoBar Severity="Warning" Title="ACTION REQUIRED" IsClosable="False" AutomationProperties.AutomationId="ActionRequiredBar"
+                                 IsOpen="{Binding Workflow.IsActionRequired}">
+                            <InfoBar.Content>
+                                <StackPanel Spacing="8" Margin="0,0,0,12">
+                                    <TextBlock Text="{Binding Workflow.ManualActionInstructions}" TextWrapping="Wrap"
+                                               AutomationProperties.AutomationId="ManualActionInstructionsText" />
+                                    <TextBlock Text="{Binding Workflow.ManualActionNote}" TextWrapping="Wrap" FontWeight="SemiBold"
+                                               AutomationProperties.AutomationId="ManualActionNoteText"
+                                               Visibility="{Binding Workflow.IsScheduleReleaseAction, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    <TextBox Header="Expected value (copy it)" IsReadOnly="True" Text="{Binding Workflow.ManualActionExpectedValue}"
+                                             Visibility="{Binding Workflow.ManualActionExpectedValue, Converter={StaticResource StringToVisibilityConverter}}" />
+                                    <StackPanel Spacing="2" Visibility="{Binding Workflow.HasManualActionCandidates, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <TextBlock Style="{StaticResource SynthMutedText}">
+                                            <Run Text="{Binding Workflow.RunningPlatformName}" /><Run Text=" offered:" />
+                                        </TextBlock>
+                                        <ItemsControl ItemsSource="{Binding Workflow.ManualActionCandidates}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="12,0,0,0" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Button Content="{Binding Workflow.ContinueButtonText}" Style="{StaticResource AccentButtonStyle}" Command="{Binding Workflow.ContinueCommand}" AutomationProperties.AutomationId="ContinueButton" />
+                                        <Button Content="Cancel" Command="{Binding Workflow.CancelCommand}" AutomationProperties.AutomationId="CancelButton" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </InfoBar.Content>
+                        </InfoBar>
+
+                        <InfoBar Severity="Warning" Title="ACTION REQUIRED" IsClosable="False" AutomationProperties.AutomationId="DraftPromptBar"
+                                 IsOpen="{Binding Workflow.IsDraftPromptGuidance}" Message="{Binding Workflow.FailureMessage}">
+                            <InfoBar.ActionButton>
+                                <Button Content="Retry" Command="{Binding Workflow.RetryCommand}" />
+                            </InfoBar.ActionButton>
+                        </InfoBar>
+
+                        <InfoBar Severity="Error" Title="Something went wrong" IsClosable="False" AutomationProperties.AutomationId="FailedBar"
+                                 IsOpen="{Binding Workflow.IsFailed}" Message="{Binding Workflow.FailureMessage}">
+                            <InfoBar.ActionButton>
+                                <Button Content="Open diagnostics" Command="{Binding Workflow.OpenDiagnosticsFolderCommand}" />
+                            </InfoBar.ActionButton>
+                        </InfoBar>
+
+                        <InfoBar Severity="Success" Title="{Binding Workflow.CompletionTitle}" IsClosable="False" AutomationProperties.AutomationId="CompletedBar"
+                                 IsOpen="{Binding Workflow.IsCompleted}" Message="{Binding Workflow.CompletionMessage}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Track picker: search the catalog, pick, or add a new track (which also selects it and closes).
+             The list's SelectedItem is bound one-way on purpose: FilteredTracks is rebuilt on every catalog change
+             and search keystroke, and a two-way binding pushed the resulting null selection into the model even
+             while this dialog was closed (UI run 2026-09-22: the catalog tour wiped the run's track). Real picks
+             reach the model through OnTrackListSelectionChanged. -->
+        <ContentDialog x:Name="TrackPickerDialog" Title="Choose a track" PrimaryButtonText="Use selected" CloseButtonText="Cancel"
+                       DefaultButton="Primary">
+            <StackPanel Spacing="12" MinWidth="440">
+                <TextBox PlaceholderText="Search artist, title or alias" AutomationProperties.AutomationId="TrackSearchBox"
+                         Text="{Binding Music.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <ListView x:Name="TrackList" ItemsSource="{Binding Music.FilteredTracks}" MaxHeight="220" SelectionMode="Single"
+                          SelectedItem="{Binding Music.SelectedTrack, Mode=OneWay}" SelectionChanged="OnTrackListSelectionChanged"
+                          AutomationProperties.AutomationId="TrackList">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding DisplayName}" />
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <TextBlock Text="No tracks yet — add your first one below." Style="{StaticResource SynthMutedText}"
+                           Visibility="{Binding Music.IsEmpty, Converter={StaticResource BoolToVisibilityConverter}}" />
+                <Rectangle Height="1" Fill="{StaticResource SynthBorderBrush}" />
+                <TextBlock Text="Add a new track" FontWeight="SemiBold" />
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Header="Artist" AutomationProperties.AutomationId="NewArtistBox"
+                             Text="{Binding Music.NewArtist, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBox Grid.Column="1" Header="Title" AutomationProperties.AutomationId="NewTitleBox"
+                             Text="{Binding Music.NewTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <TextBlock Text="{Binding Music.Error}" Style="{StaticResource SynthErrorText}" AutomationProperties.AutomationId="AddTrackErrorText" />
+                <Button Content="Add and use this track" Command="{Binding Music.AddTrackCommand}" HorizontalAlignment="Right"
+                        AutomationProperties.AutomationId="AddTrackConfirmButton" />
+            </StackPanel>
+        </ContentDialog>
+    </Grid>
+</Page>

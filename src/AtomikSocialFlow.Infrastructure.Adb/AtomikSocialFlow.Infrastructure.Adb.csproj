@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- LibraryImport (KillOnCloseJob's job-object P/Invokes) generates unsafe marshalling code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AtomikSocialFlow.Domain\AtomikSocialFlow.Domain.csproj" />
+    <ProjectReference Include="..\AtomikSocialFlow.Application\AtomikSocialFlow.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The clipboard-paste helper dex (see AdbClient's clipboard-paste routing and
+         tools/build-android-helper.ps1). Built ahead of time and committed so the .NET build never
+         needs an Android SDK; asf-clip.dex.sha256 next to it is not read at runtime, it only lets a
+         reviewer or a test confirm the committed dex matches the committed Java source. -->
+    <EmbeddedResource Include="Resources\asf-clip.dex">
+      <LogicalName>AtomikSocialFlow.Infrastructure.Adb.Resources.asf-clip.dex</LogicalName>
+    </EmbeddedResource>
+    <None Include="Resources\asf-clip.dex.sha256" />
+  </ItemGroup>
+
+</Project>

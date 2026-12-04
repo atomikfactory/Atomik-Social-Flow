@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AtomikSocialFlow.Infrastructure.Adb\AtomikSocialFlow.Infrastructure.Adb.csproj" />
+    <ProjectReference Include="..\AtomikSocialFlow.Testing\AtomikSocialFlow.Testing.csproj" />
+  </ItemGroup>
+
+</Project>

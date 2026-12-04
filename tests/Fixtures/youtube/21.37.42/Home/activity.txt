@@ -1,0 +1,2 @@
+    topResumedActivity=ActivityRecord{268083133 u0 com.google.android.youtube/.app.honeycomb.Shell$HomeActivity t25}
+  ResumedActivity: ActivityRecord{268083133 u0 com.google.android.youtube/.app.honeycomb.Shell$HomeActivity t25}

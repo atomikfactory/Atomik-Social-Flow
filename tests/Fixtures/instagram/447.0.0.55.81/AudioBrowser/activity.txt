@@ -1,0 +1,2 @@
+topResumedActivity=ActivityRecord{133420231 u0 com.instagram.android/com.instagram.modal.TransparentModalActivity t43}
+ResumedActivity: ActivityRecord{133420231 u0 com.instagram.android/com.instagram.modal.TransparentModalActivity t43}

@@ -1,0 +1,2 @@
+topResumedActivity=ActivityRecord{57285041 u0 com.zhiliaoapp.musically/com.ss.android.ugc.aweme.choosemusic.activity.ChooseMusicActivity t41}
+ResumedActivity: ActivityRecord{57285041 u0 com.zhiliaoapp.musically/com.ss.android.ugc.aweme.choosemusic.activity.ChooseMusicActivity t41}

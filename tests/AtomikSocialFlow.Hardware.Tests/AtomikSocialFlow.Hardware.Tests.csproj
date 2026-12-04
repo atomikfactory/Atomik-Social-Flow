@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Windows TFM: the end-to-end run composes the real Infrastructure project (WinRT video probe). -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AtomikSocialFlow.Application\AtomikSocialFlow.Application.csproj" />
+    <ProjectReference Include="..\..\src\AtomikSocialFlow.Infrastructure\AtomikSocialFlow.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\AtomikSocialFlow.Infrastructure.Adb\AtomikSocialFlow.Infrastructure.Adb.csproj" />
+    <ProjectReference Include="..\..\src\AtomikSocialFlow.Platforms.Android.YouTube\AtomikSocialFlow.Platforms.Android.YouTube.csproj" />
+    <ProjectReference Include="..\..\src\AtomikSocialFlow.Platforms.Android.TikTok\AtomikSocialFlow.Platforms.Android.TikTok.csproj" />
+    <ProjectReference Include="..\..\src\AtomikSocialFlow.Platforms.Android.Instagram\AtomikSocialFlow.Platforms.Android.Instagram.csproj" />
+    <ProjectReference Include="..\AtomikSocialFlow.Testing\AtomikSocialFlow.Testing.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+
+</Project>

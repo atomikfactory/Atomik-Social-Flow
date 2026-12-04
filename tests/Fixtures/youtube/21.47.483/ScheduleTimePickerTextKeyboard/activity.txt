@@ -1,0 +1,2 @@
+topResumedActivity=ActivityRecord{0 u0 com.google.android.youtube/com.google.android.apps.youtube.app.extensions.upload.UploadActivity t1}
+ResumedActivity: ActivityRecord{0 u0 com.google.android.youtube/com.google.android.apps.youtube.app.extensions.upload.UploadActivity t1}

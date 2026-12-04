@@ -1,0 +1,87 @@
+name: YouTube UI changed / automation step failed
+description: The YouTube Android app updated and a step of the automation stopped working (selector not found, wrong screen detected, etc.).
+title: "[YouTube UI]: "
+labels: ["youtube-ui-change"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is expected to happen from time to time (see `docs/updating-selectors.md`) —
+        YouTube's own app UI is out of our control. The details below let a contributor
+        re-record a fixture and fix the selector quickly.
+
+        **Do not attach an unredacted screenshot.** Crop or blur anything that identifies
+        your account (avatar, name, video thumbnails) before attaching it.
+
+  - type: input
+    id: youtube-version
+    attributes:
+      label: YouTube app version
+      description: Settings → About, or Play Store listing for the installed app.
+      placeholder: e.g. 21.37.42
+    validations:
+      required: true
+
+  - type: input
+    id: android-version
+    attributes:
+      label: Android version and SDK level
+      placeholder: e.g. Android 17, SDK 37
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+      placeholder: e.g. Pixel 8
+    validations:
+      required: true
+
+  - type: input
+    id: workflow-step
+    attributes:
+      label: Which workflow step failed
+      description: e.g. "OpenCreator", "SelectMusic", "ConfigureAudioMix", "EnterMetadata", "NavigateToReview".
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What the app did instead
+      description: Wrong screen detected, timeout waiting for a selector, tapped the wrong element, etc. Include the error message if there is one.
+    validations:
+      required: true
+
+  - type: textarea
+    id: hierarchy
+    attributes:
+      label: hierarchy.xml from the diagnostics bundle
+      description: >-
+        Paste the contents of hierarchy.xml from
+        %LOCALAPPDATA%\AtomikSocialFlow\diagnostics\<timestamp>-<step>\. This file is
+        structural UI data (element classes, resource-ids, bounds) and does not usually
+        need redaction, but please skim it for text content (typed title/description) first.
+      render: xml
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: screenshot-redacted
+    attributes:
+      label: Screenshot
+      description: >-
+        Attach screenshot.png from the same diagnostics folder below this checklist, after
+        redacting your account name/avatar and any video thumbnails.
+      options:
+        - label: I have attached a redacted screenshot from the diagnostics bundle.
+          required: false
+
+  - type: textarea
+    id: screenshot-attachment
+    attributes:
+      label: Attach the redacted screenshot here
+      description: Drag and drop the redacted screenshot.png into this field.
+    validations:
+      required: false

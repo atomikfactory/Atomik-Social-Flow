@@ -1,0 +1,42 @@
+<Project>
+
+  <!-- Shared build settings for every project in the solution. Test-specific settings live in tests/Directory.Build.props. -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <RootNamespace>$(MSBuildProjectName)</RootNamespace>
+    <AssemblyName>$(MSBuildProjectName)</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <!-- Static analysis: everything recommended by the .NET analyzers is an error. -->
+  <PropertyGroup>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <CodeAnalysisTreatWarningsAsErrors>true</CodeAnalysisTreatWarningsAsErrors>
+    <!--
+      CA2007: ConfigureAwait(false) noise in an application that has no synchronization-context-sensitive library consumers.
+      CA1848: LoggerMessage delegates; plain ILogger calls are acceptable for this app's log volume.
+      CS1591: missing XML comment on public member; docs are encouraged but not build-breaking.
+    -->
+    <NoWarn>$(NoWarn);CA2007;CA1848;CS1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Authors>Atomik Social Flow contributors</Authors>
+    <Product>Atomik Social Flow</Product>
+    <Copyright>Copyright (c) Atomik Social Flow contributors</Copyright>
+    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+    <RepositoryType>git</RepositoryType>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+</Project>

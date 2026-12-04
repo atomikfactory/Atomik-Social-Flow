@@ -1,0 +1,131 @@
+<Page
+    x:Class="AtomikSocialFlow.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="960" Padding="32,20,32,40" Spacing="14">
+            <StackPanel Spacing="2">
+                <TextBlock Text="Settings" Style="{StaticResource SynthPageTitle}" />
+                <TextBlock Style="{StaticResource SynthMutedText}" Text="Everything is local. No account, no cloud, no telemetry." />
+            </StackPanel>
+
+            <!-- adb -->
+            <Border Style="{StaticResource SynthCard}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Android Debug Bridge (adb)" Style="{StaticResource SynthSectionTitle}" />
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <FontIcon Glyph="&#xF13E;" FontSize="16" Foreground="{StaticResource SynthCyanBrush}"
+                                  Visibility="{Binding IsAdbFound, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        <FontIcon Glyph="&#xF13D;" FontSize="16" Foreground="{StaticResource SynthPinkBrush}"
+                                  Visibility="{Binding IsAdbFound, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Found at" Style="{StaticResource SynthMutedText}" FontSize="12"
+                                       Visibility="{Binding IsAdbFound, Converter={StaticResource BoolToVisibilityConverter}}" />
+                            <TextBlock Text="{Binding ResolvedAdbPath}" IsTextSelectionEnabled="True" TextWrapping="Wrap"
+                                       AutomationProperties.AutomationId="ResolvedAdbPathText"
+                                       Visibility="{Binding IsAdbFound, Converter={StaticResource BoolToVisibilityConverter}}" />
+                            <TextBlock Text="{Binding AdbProblem}" Style="{StaticResource SynthErrorText}"
+                                       Visibility="{Binding IsAdbFound, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource SynthMutedText}" FontSize="12"
+                               Text="Search order: the override below, PATH, %LOCALAPPDATA%\Android\Sdk\platform-tools, ANDROID_HOME / ANDROID_SDK_ROOT. Install Android SDK Platform Tools if nothing is found (docs/adb-setup.md)." />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Open folder" Command="{Binding OpenAdbFolderCommand}"
+                                Visibility="{Binding IsAdbFound, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        <Button Content="Check again" Command="{Binding RefreshAdbStatusCommand}" />
+                    </StackPanel>
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Header="adb path override (full path to adb.exe; leave empty to auto-detect)"
+                                 AutomationProperties.AutomationId="AdbPathOverrideBox" PlaceholderText="C:\...\platform-tools\adb.exe"
+                                 Text="{Binding AdbPathOverride, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Grid.Column="1" Content="Browse…" VerticalAlignment="Bottom" Command="{Binding BrowseAdbCommand}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Audio defaults -->
+            <Border Style="{StaticResource SynthCard}">
+                <StackPanel Spacing="12">
+                    <Grid>
+                        <TextBlock Text="Default audio mix" Style="{StaticResource SynthSectionTitle}" />
+                        <Button Content="Reset to 100 / 30" HorizontalAlignment="Right" FontSize="12" Command="{Binding ResetDefaultMixCommand}" />
+                    </Grid>
+                    <TextBlock Style="{StaticResource SynthMutedText}" FontSize="12" Text="What the Prepare page starts from. You can still change the mix for each Short." />
+                    <Grid ColumnSpacing="24">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="4">
+                            <Grid>
+                                <TextBlock Text="Original audio" />
+                                <TextBlock HorizontalAlignment="Right" Foreground="{StaticResource SynthCyanBrush}" FontWeight="SemiBold"
+                                           Text="{Binding DefaultOriginalVolume, Converter={StaticResource IntToPercentTextConverter}}" />
+                            </Grid>
+                            <Slider Minimum="0" Maximum="100" StepFrequency="5" Value="{Binding DefaultOriginalVolume, Mode=TwoWay}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="4">
+                            <Grid>
+                                <TextBlock Text="Added music" />
+                                <TextBlock HorizontalAlignment="Right" Foreground="{StaticResource SynthCyanBrush}" FontWeight="SemiBold"
+                                           Text="{Binding DefaultAddedMusicVolume, Converter={StaticResource IntToPercentTextConverter}}" />
+                            </Grid>
+                            <Slider Minimum="0" Maximum="100" StepFrequency="5" Value="{Binding DefaultAddedMusicVolume, Mode=TwoWay}" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Advanced -->
+            <Border Style="{StaticResource SynthCard}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Advanced" Style="{StaticResource SynthSectionTitle}" />
+                    <ToggleSwitch Header="Discard YouTube's unsaved edits or drafts automatically when starting a run"
+                                  IsOn="{Binding DiscardExistingDraftOnEntry, Mode=TwoWay}" AutomationProperties.AutomationId="DiscardDraftsToggle" />
+                    <TextBlock Style="{StaticResource SynthMutedText}" FontSize="12"
+                               Text="Off (default): when YouTube shows &quot;Continue your draft video?&quot; or &quot;Discard edits?&quot;, or cannot be brought back to its Home tab, the run stops and asks you to decide on the phone. On: the automation chooses &quot;Start over&quot; / &quot;Discard edits&quot; or restarts YouTube. A restart of this app applies a change." />
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="Data folder (settings, catalog, logs, diagnostics bundles)" Style="{StaticResource SynthMutedText}" FontSize="12" />
+                            <TextBlock Text="{Binding DataFolderPath}" IsTextSelectionEnabled="True" TextWrapping="Wrap" AutomationProperties.AutomationId="DataFolderText" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="Open folder" VerticalAlignment="Center" Command="{Binding OpenDataFolderCommand}" />
+                    </Grid>
+                    <TextBlock Style="{StaticResource SynthMutedText}" FontSize="12"
+                               Text="Diagnostics bundles contain screenshots taken from your phone. Review them before sharing." />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                <Button Content="Save settings" Style="{StaticResource AccentButtonStyle}" MinWidth="150" Height="40"
+                        Command="{Binding SaveCommand}" AutomationProperties.AutomationId="SaveSettingsButton" />
+                <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource SynthCyanBrush}" VerticalAlignment="Center" TextWrapping="Wrap"
+                           AutomationProperties.AutomationId="SettingsStatusText"
+                           Visibility="{Binding StatusMessage, Converter={StaticResource StringToVisibilityConverter}}" />
+                <TextBlock Text="{Binding Error}" Style="{StaticResource SynthErrorText}" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <!-- About -->
+            <Border Style="{StaticResource SynthCard}">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="About" Style="{StaticResource SynthSectionTitle}" />
+                    <TextBlock Style="{StaticResource SynthMutedText}">
+                        <Run Text="Atomik Social Flow " /><Run Text="{Binding VersionText}" /><Run Text=" · GPL-3.0-or-later · local-only, publishes only a YouTube release you schedule." />
+                    </TextBlock>
+                    <TextBlock Style="{StaticResource SynthMutedText}" FontSize="12"
+                               Text="Independent, unofficial tool. Not affiliated with, endorsed by, or sponsored by Google, YouTube, Meta, Instagram, TikTok, or ByteDance. It automates your own device and account through each app's ordinary UI; you are responsible for complying with their terms." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

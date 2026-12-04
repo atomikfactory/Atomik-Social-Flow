@@ -1,0 +1,2 @@
+topResumedActivity=ActivityRecord{265711093 u0 com.zhiliaoapp.musically/com.ss.android.ugc.aweme.adaptation.saa.SAASceneWrapperActivity t254}
+ResumedActivity: ActivityRecord{265711093 u0 com.zhiliaoapp.musically/com.ss.android.ugc.aweme.adaptation.saa.SAASceneWrapperActivity t254}

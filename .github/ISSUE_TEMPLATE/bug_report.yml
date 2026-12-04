@@ -1,0 +1,73 @@
+name: Bug report
+description: Something in Atomik Social Flow itself is broken (not a YouTube UI change — use the other template for that).
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. If you have a diagnostics bundle,
+        **do not attach it directly** — it can contain a screenshot of your phone. See
+        the redaction note at the bottom of this form.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: A clear description of the bug and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps, from a clean app start if possible.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: Atomik Social Flow version / commit
+    validations:
+      required: true
+
+  - type: input
+    id: os-version
+    attributes:
+      label: Windows version
+      placeholder: e.g. Windows 11 Pro 23H2, build 22631
+    validations:
+      required: true
+
+  - type: input
+    id: dotnet-version
+    attributes:
+      label: .NET SDK version
+      placeholder: e.g. 10.0.400
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: Excerpt from %LOCALAPPDATA%\AtomikSocialFlow\logs\, with anything personal removed.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: redaction
+    attributes:
+      label: Diagnostics bundle
+      options:
+        - label: >-
+            If I'm attaching anything from a diagnostics bundle (screenshot, hierarchy.xml),
+            I have reviewed and redacted it first — it can contain content from my phone.
+          required: false

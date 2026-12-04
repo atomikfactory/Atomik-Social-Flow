@@ -1,0 +1,20 @@
+# Real-device pixel-scan fixture for TikTokSliderPixelScannerTests (Pixel 11 Pro field bug, docs/plan/10).
+#
+# Exact (non-quantized) RGB run-length encoding of the two "Original"/"Sound" SeekBars' (vn8/vn9)
+# vertical centre lines, extracted with Python/PIL from a real screencap PNG (1080x2410, Pixel 11 Pro,
+# 420 dpi, TikTok 46.9.3) captured while ConfigureAudioMixAsync had just set Original=100%/Sound=30% and
+# VerifyAudioMixAsync read the sheet back. hierarchy.xml recorded alongside this capture had vn8 bounds
+# [16,1703][1080,1850] (centre y = 1703 + 147/2 = 1776) and vn9 bounds [16,1961][1080,2108] (centre y =
+# 1961 + 147/2 = 2034) -- both reused verbatim as the UiBounds in TikTokSliderPixelScannerTests so the
+# scan geometry matches the capture exactly.
+#
+# Format: one row per non-comment, non-blank line: "<Label> <Y> <Width> <run> <run> ...", each run
+# "<R>,<G>,<B>*<count>" (counts sum to <Width>). Loaded by TikTokSliderPixelScannerTests.LoadScanline.
+#
+# Original reads 50% (unaffected by the bug); Sound reads ~29% against a requested 30% (the run log's
+# "Slider scan read 50%/50%" was the *old*, broken scanner misreading this same real screenshot -- see
+# docs/tiktok-automation.md's audio-mix section for the fix).
+
+Original 1776 1080 255,255,255*58 254,44,85*456 253,44,85*2 252,44,84*1 251,44,84*1 250,43,84*1 249,43,83*1 247,43,83*1 245,42,82*1 242,42,81*1 240,42,80*1 237,41,79*1 234,40,78*1 231,40,77*1 255,255,255*42 231,231,231*1 233,233,233*1 235,235,235*1 237,237,237*1 238,238,238*1 239,239,239*1 241,241,241*3 242,242,242*460 255,255,255*42
+
+Sound 2034 1080 255,255,255*58 254,44,85*254 253,44,85*2 252,44,84*2 251,43,84*1 249,43,83*1 247,43,83*1 245,43,82*1 243,42,81*1 240,42,80*1 238,41,80*1 235,41,79*1 232,40,78*1 247,184,197*1 255,255,255*41 241,196,206*1 232,232,232*1 235,235,235*1 236,236,236*1 238,238,238*1 239,239,239*1 240,240,240*1 241,241,241*3 242,242,242*661 255,255,255*42

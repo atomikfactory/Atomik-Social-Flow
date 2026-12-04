@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Overrides the root Directory.Build.props' plain net10.0: the App is the only project that
+         needs the Windows App SDK / WinUI 3 surface. -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <OutputType>WinExe</OutputType>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <EnableMsixTooling>false</EnableMsixTooling>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon />
+    <!--
+      CA1515/CS1591: WinUI's XAML-to-code generator emits internal/undocumented partial members
+      (InitializeComponent, connection ids) that the analyzers otherwise flag on every generated
+      code-behind file; these are inherited from Directory.Build.props for everything else but the
+      generator's own output needs the same treatment here.
+      IDE0290 (use primary constructor): WinUI code-behind classes use a parameterless constructor
+      that calls InitializeComponent(); a primary constructor cannot do that before field init.
+    -->
+    <NoWarn>$(NoWarn);CA1515;IDE0290</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AtomikSocialFlow.Presentation\AtomikSocialFlow.Presentation.csproj" />
+    <ProjectReference Include="..\AtomikSocialFlow.Application\AtomikSocialFlow.Application.csproj" />
+    <ProjectReference Include="..\AtomikSocialFlow.Domain\AtomikSocialFlow.Domain.csproj" />
+    <ProjectReference Include="..\AtomikSocialFlow.Infrastructure\AtomikSocialFlow.Infrastructure.csproj" />
+    <ProjectReference Include="..\AtomikSocialFlow.Infrastructure.Adb\AtomikSocialFlow.Infrastructure.Adb.csproj" />
+    <ProjectReference Include="..\AtomikSocialFlow.Platforms.Android.YouTube\AtomikSocialFlow.Platforms.Android.YouTube.csproj" />
+    <ProjectReference Include="..\AtomikSocialFlow.Platforms.Android.Instagram\AtomikSocialFlow.Platforms.Android.Instagram.csproj" />
+    <ProjectReference Include="..\AtomikSocialFlow.Platforms.Android.TikTok\AtomikSocialFlow.Platforms.Android.TikTok.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Serilog" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+
+  <!--
+    `dotnet publish` drops the WinUI XAML payload of an unpackaged app. The compiled .xbf files are
+    only ever added to the *build's* copy-to-output items (Microsoft.WinUI.NET.Markup.Compiler.targets,
+    AddProcessedXamlFilesToCopyLocal) and the resource index (AtomikSocialFlow.App.pri) is written
+    straight into the build output by the PRI targets; neither is added to ResolvedFileToPublish, so a
+    published app dies at startup inside Microsoft.UI.Xaml.dll with 0xC000027B before any managed code
+    runs (observed with Windows App SDK 2.5.1 / .NET SDK 10.0.400). Mirror those files from the build
+    output into the publish output, preserving relative paths: the .pri indexes Views\*.xbf by path.
+    tools/test-installer.ps1 checks both the files and that the installed app actually starts.
+  -->
+  <Target Name="PublishWinUIXamlPayload" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <_WinUIXamlPayload Include="$(OutDir)**\*.xbf" />
+      <_WinUIXamlPayload Include="$(OutDir)$(TargetName).pri" Condition="Exists('$(OutDir)$(TargetName).pri')" />
+      <_WinUIXamlPayload Include="$(OutDir)resources.pri" Condition="Exists('$(OutDir)resources.pri')" />
+      <ResolvedFileToPublish Include="@(_WinUIXamlPayload)">
+        <RelativePath>%(_WinUIXamlPayload.RecursiveDir)%(_WinUIXamlPayload.Filename)%(_WinUIXamlPayload.Extension)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+    <Error Condition="'@(_WinUIXamlPayload)' == ''" Text="No compiled XAML (.xbf) or resource index (.pri) found under $(OutDir); the published app would not start." />
+  </Target>
+
+</Project>

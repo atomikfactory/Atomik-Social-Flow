@@ -1,0 +1,32 @@
+<Project>
+
+  <!--
+    Test wiring for every project under tests/ except those that set IsTestProject=false (shared fakes).
+    Tests run on Microsoft.Testing.Platform (opted in via the "test.runner" setting in global.json), which xunit.v3 supports natively.
+    Run:  dotnet test                                  (all non-hardware tests)
+          dotnet test, passing a "filter not trait Category=Hardware" argument after a
+          standalone double dash separator, to exclude the Hardware category explicitly
+          ASF_HARDWARE=1 dotnet test tests/AtomikSocialFlow.Hardware.Tests
+  -->
+
+  <PropertyGroup>
+    <IsTestProject Condition="'$(IsTestProject)' == ''">true</IsTestProject>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(IsTestProject)' == 'true'">
+    <OutputType>Exe</OutputType>
+    <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+    <TestingPlatformCaptureOutput>false</TestingPlatformCaptureOutput>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsTestProject)' == 'true'">
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <Using Include="Xunit" />
+    <Using Include="Shouldly" />
+  </ItemGroup>
+
+</Project>

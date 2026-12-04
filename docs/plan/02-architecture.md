@@ -40,7 +40,7 @@ Dependencies point inward only. Nothing below `Application` knows WinUI; nothing
 AtomikSocialFlow.slnx
 Directory.Build.props            # net10.0, nullable, analyzers, warnings-as-errors, deterministic
 Directory.Packages.props         # central package versions
-global.json                      # SDK 10.0.400 pin
+global.json                      # SDK 10.0.404 pin
 .editorconfig  .gitignore  LICENSE  README.md  CONTRIBUTING.md  SECURITY.md
 .github/workflows/ci.yml
 src/

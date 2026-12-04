@@ -130,7 +130,7 @@ with the terms of service of any platform you use it with.
 ## Prerequisites
 
 - Windows 11.
-- .NET 10 SDK, pinned in `global.json` (10.0.400).
+- .NET 10 SDK, pinned in `global.json` (10.0.404).
 - Android SDK Platform Tools (`adb`) — see `docs/adb-setup.md`.
 - An Android phone with USB debugging enabled and authorized for this PC, kept unlocked/awake
   during a run (the app never unlocks it for you) — see `docs/android-setup.md`.

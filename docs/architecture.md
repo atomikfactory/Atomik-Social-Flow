@@ -97,7 +97,7 @@ here; nothing else in `CompositionRoot` changes.
 AtomikSocialFlow.slnx
 Directory.Build.props            net10.0, nullable, warnings-as-errors, deterministic builds
 Directory.Packages.props         central package versions
-global.json                      .NET SDK 10.0.400 pin; opts into Microsoft.Testing.Platform
+global.json                      .NET SDK 10.0.404 pin; opts into Microsoft.Testing.Platform
 src/
   AtomikSocialFlow.Domain/                     entities, value objects, WorkflowStateMachine, Result<T>
   AtomikSocialFlow.Application/                use cases, PrepareShortWorkflow/PrepareBatchWorkflow, ports

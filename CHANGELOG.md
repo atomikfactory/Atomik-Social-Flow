@@ -7,9 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-The first end-to-end "Prepare Short" run has passed on real hardware (Pixel 8, Android 17,
-YouTube 21.37.42) — see `docs/hardware-test-log.md`. This entry now tracks a working, if
-YouTube-only and single-device-validated, application rather than scaffolding alone.
+## [0.1.0] - 2026-12-03
+
+First release. Tested on a Pixel 11 Pro and a Pixel 8 with Android 17; see `docs/hardware-test-log.md`.
+Scheduled YouTube release has not been tested on a phone yet.
 
 ### Fixed
 

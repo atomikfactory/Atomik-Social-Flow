@@ -2,13 +2,13 @@
 
 ## Supported versions
 
-Atomik Social Flow is pre-1.0 and has not made its first tagged release yet. Until a 1.0 is
-tagged, only the latest `0.x` code on the default branch is supported with security fixes.
+Atomik Social Flow is pre-1.0. Until a 1.0 is tagged, only the latest `0.x` release and the code
+on the default branch are supported with security fixes.
 
 | Version | Supported |
 |---------|-----------|
-| 0.x (main) | yes |
-| < 0.1 / pre-release snapshots | no |
+| Latest 0.x release and main | yes |
+| Older releases | no |
 
 This table will be replaced with a normal N / N-1 policy once the project reaches 1.0.
 

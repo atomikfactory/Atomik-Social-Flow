@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-04
+
+### Changed
+
+- Updated the .NET SDK to 10.0.404, the Windows App SDK to 2.7.0, and other packages to their latest minor and patch
+  versions. No changes to features.
+
 ## [0.1.0] - 2026-12-03
 
 First release. Tested on a Pixel 11 Pro and a Pixel 8 with Android 17; see `docs/hardware-test-log.md`.

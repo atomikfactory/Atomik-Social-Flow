@@ -21,7 +21,7 @@ each GitHub release, alongside a `SHA256SUMS.txt` to verify the download.
    to verify it, compare its SHA-256 with the line in `SHA256SUMS.txt`:
 
    ```powershell
-   Get-FileHash .\AtomikSocialFlow-0.1.0-win-x64-Setup.exe -Algorithm SHA256
+   Get-FileHash .\AtomikSocialFlow-0.1.1-win-x64-Setup.exe -Algorithm SHA256
    ```
 
 2. Run it. **The installer is not code-signed**, so Windows SmartScreen shows
@@ -54,7 +54,7 @@ The installer is built with Inno Setup and accepts its
 [standard command-line parameters](https://jrsoftware.org/ishelp/index.php?topic=setupcmdline):
 
 ```powershell
-.\AtomikSocialFlow-0.1.0-win-x64-Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER
+.\AtomikSocialFlow-0.1.1-win-x64-Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER
 ```
 
 Add `/DIR="D:\Tools\Atomik Social Flow"` to choose the folder, `/ALLUSERS` (elevated) for a
